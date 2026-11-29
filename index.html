@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacific to Atlantic for Junior Achievement</title>
+<meta name="description" content="Carter is biking 3,244 miles from San Francisco to Virginia Beach to raise $3,244 for Junior Achievement of the Bluegrass.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F6F4EE}
+a{color:#13213C}a:hover{color:#000}
+input[type=range]{accent-color:#13213C}
+@media (max-width:640px){h1{font-size:42px!important}h2{font-size:34px!important}}
+</style>
+</head>
+<body>
+
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #13213C; background: #F6F4EE; min-height: 100%">
+
+  <!-- Top bar -->
+  <header style="background: #13213C; color: #F6F4EE">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+      <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.02em">PACIFIC → ATLANTIC</div>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 15px">
+        <a href="#story" style="color: #F6F4EE; text-decoration: none">Why I ride</a>
+        <a href="#route" style="color: #F6F4EE; text-decoration: none">The route</a>
+        <a href="#updates" style="color: #F6F4EE; text-decoration: none">Updates</a>
+        <a href="#give" style="background: #F5C518; color: #13213C; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Donate</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section style="background: #13213C; color: #F6F4EE; padding: 64px 24px 88px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+      <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: inline-flex; align-self: flex-start; background: #F5C518; color: #13213C; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 6px; letter-spacing: 0.04em">MAY 6 – JUNE 17, 2027</div>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 64px; line-height: 1.02; font-weight: 700">3,244 miles.<br>One bike.<br>$1 a mile for Junior Achievement.</h1>
+        <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #D9DEE8; max-width: 620px">I'm Carter, a University of Kentucky student. Junior Achievement gave me a scholarship, so I'm riding from the Pacific to the Atlantic, carrying everything on my bike, to raise $3,244 for JA of the Bluegrass.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a href="#give" style="background: #F5C518; color: #13213C; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 999px; min-height: 44px; box-sizing: border-box">Sponsor a mile</a>
+          <a href="#route" style="border: 2px solid #F6F4EE; color: #F6F4EE; text-decoration: none; font-weight: 600; font-size: 18px; padding: 14px 26px; border-radius: 999px; min-height: 44px; box-sizing: border-box">See the route</a>
+        </div>
+      </div>
+      <div style="flex: 1 1 340px; min-width: 0; aspect-ratio: 4 / 5; border-radius: 20px; border: 2px dashed #5A6A8A; display: flex; align-items: center; justify-content: center; text-align: center; color: #A9B4C9; font-size: 16px; padding: 24px; box-sizing: border-box">[PHOTO: you and the loaded bike]</div>
+    </div>
+  </section>
+
+  <!-- Progress -->
+  <section aria-label="Fundraising progress" style="padding: 0 24px">
+    <div style="max-width: 1200px; margin: -48px auto 0; background: #FFFFFF; border-radius: 20px; padding: 32px; box-shadow: 0 10px 30px rgba(19,33,60,0.12); display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: baseline">
+        <div style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">$<span id="raised">0</span> <span style="font-size: 20px; font-weight: 500; color: #4A5872">raised of $3,244</span></div>
+        <div style="font-size: 16px; color: #4A5872"><span id="milesSp">0</span> of 3,244 miles sponsored</div>
+      </div>
+      <div role="progressbar" aria-label="Amount raised" aria-valuemin="0" aria-valuemax="3244" id="bar" aria-valuenow="0" style="height: 18px; background: #E6E2D6; border-radius: 999px; overflow: hidden">
+        <div id="fill" style="height: 100%; width: 0%; background: #F5C518; border-right: 3px solid #13213C; box-sizing: border-box"></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">3,244</div><div style="font-size: 14px; color: #4A5872">miles</div></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">43</div><div style="font-size: 14px; color: #4A5872">days</div></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">11</div><div style="font-size: 14px; color: #4A5872">states</div></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">100%</div><div style="font-size: 14px; color: #4A5872">goes to JA</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story" style="padding: 96px 24px 48px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
+      <h2 style="flex: 1 1 280px; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1">Why I'm riding</h2>
+      <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; font-size: 19px; line-height: 1.65">
+        <p style="margin: 0">Junior Achievement gave me a scholarship when I needed it, and it helped me get where I am today: studying at UK and heading into a career in public finance.</p>
+        <p style="margin: 0">JA of the Bluegrass teaches Kentucky students how to budget, save, plan a career and start a business, the money skills most of us wish we'd learned earlier.</p>
+        <p style="margin: 0">So this May I'm riding about 3,244 miles from San Francisco's Ocean Beach to Virginia Beach in 43 days, camping most nights, climbing over the Rockies, and riding right through my hometown of Lexington. <strong>I'm paying for the whole trip myself, so every dollar you give goes to JA.</strong></p>
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 20px 24px; font-size: 17px; color: #4A5872">[WHAT YOUR GIFT DOES: ask JA, e.g. "$__ sends one student through JA Finance Park"]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Give -->
+  <section id="give" style="padding: 48px 24px 96px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px">Ways to give</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+        
+          <div style="background: #FFFFFF; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 12px; border: 2px solid #E6E2D6">
+            <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: #4A5872">SPONSOR A MILE</div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">$1</div>
+            <div style="font-size: 16px; line-height: 1.5; color: #4A5872; flex-grow: 1">Every mile counts. Pick as many as you like with the slider below.</div>
+            <a href="#donate" style="align-self: flex-start; background: #13213C; color: #F6F4EE; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box">Give $1</a>
+          </div>
+        
+          <div style="background: #FFFFFF; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 12px; border: 2px solid #E6E2D6">
+            <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: #4A5872">SPONSOR A DAY</div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">$80</div>
+            <div style="font-size: 16px; line-height: 1.5; color: #4A5872; flex-grow: 1">Covers one average day of riding, about 81 miles.</div>
+            <a href="#donate" style="align-self: flex-start; background: #13213C; color: #F6F4EE; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box">Give $80</a>
+          </div>
+        
+          <div style="background: #FFFFFF; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 12px; border: 2px solid #E6E2D6">
+            <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: #4A5872">SPONSOR A STATE</div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">$250</div>
+            <div style="font-size: 16px; line-height: 1.5; color: #4A5872; flex-grow: 1">Your name in my post the day I ride through "your" state.</div>
+            <a href="#donate" style="align-self: flex-start; background: #13213C; color: #F6F4EE; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box">Give $250</a>
+          </div>
+        
+          <div style="background: #FFFFFF; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 12px; border: 2px solid #E6E2D6">
+            <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: #4A5872">JERSEY SPONSOR</div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">$500</div>
+            <div style="font-size: 16px; line-height: 1.5; color: #4A5872; flex-grow: 1">For businesses: your logo on my jersey for all 3,244 miles.</div>
+            <a href="#donate" style="align-self: flex-start; background: #13213C; color: #F6F4EE; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box">Give $500</a>
+          </div>
+        
+      </div>
+
+      <!-- Calculator -->
+      <div id="donate" style="background: #13213C; color: #F6F4EE; border-radius: 20px; padding: 36px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+        <div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <label for="miles" style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">How many miles will you sponsor?</label>
+          <input id="miles" type="range" min="1" max="500" step="1" value="25" style="width: 100%; height: 44px">
+          <div style="font-size: 17px; color: #D9DEE8"><span class="pm">25</span> miles at $1 a mile. That's about <span id="pd">7 hours</span> of my ride.</div>
+        </div>
+        <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; color: #F5C518">$<span class="pm">25</span></div>
+          <a href="#donate" style="background: #F5C518; color: #13213C; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 999px; min-height: 44px; box-sizing: border-box">Donate on JA's page</a>
+          <div style="font-size: 13px; color: #A9B4C9">[LINK: your JA fundraising page] · Gifts go straight to JA and are tax-deductible.</div>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 16px; color: #4A5872">Check if your employer matches charitable gifts. It can double your donation.</p>
+    </div>
+  </section>
+
+  <!-- Route -->
+  <section id="route" style="background: #FFFFFF; padding: 96px 24px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px">The route</h2>
+        <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4A5872; max-width: 760px">San Francisco to Virginia Beach, mostly on US-50 and US-60, with about 450 miles of car-free trail. Half the miles are on quiet roads or trails.</p>
+      </div>
+      <div style="width: 100%; aspect-ratio: 16 / 6; border-radius: 18px; border: 2px dashed #B9B3A3; display: flex; align-items: center; justify-content: center; color: #6B7891; font-size: 16px; text-align: center; padding: 24px; box-sizing: border-box">[MAP: screenshot of the full route from Ride with GPS]</div>
+      <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+        
+          <li style="background: #F6F4EE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 700; color: #4A5872; letter-spacing: 0.04em"><span>WEEK 1</span><span>~554 MI</span></div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Pacific Ocean to Nevada</div>
+            <div style="font-size: 16px; line-height: 1.5; color: #4A5872">Ocean Beach, the Sierra Nevada and the start of the Loneliest Road in America.</div>
+          </li>
+        
+          <li style="background: #F6F4EE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 700; color: #4A5872; letter-spacing: 0.04em"><span>WEEK 2</span><span>~453 MI</span></div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Great Basin to Colorado</div>
+            <div style="font-size: 16px; line-height: 1.5; color: #4A5872">Great Basin National Park and the empty desert of Utah.</div>
+          </li>
+        
+          <li style="background: #F6F4EE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 700; color: #4A5872; letter-spacing: 0.04em"><span>WEEK 3</span><span>~556 MI</span></div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Over the Rockies</div>
+            <div style="font-size: 16px; line-height: 1.5; color: #4A5872">Monarch Pass at 11,312 feet, then down into Kansas.</div>
+          </li>
+        
+          <li style="background: #F6F4EE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 700; color: #4A5872; letter-spacing: 0.04em"><span>WEEK 4</span><span>~609 MI</span></div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Kansas and the Katy Trail</div>
+            <div style="font-size: 16px; line-height: 1.5; color: #4A5872">The Flint Hills, Rock Island and Katy trails across Missouri.</div>
+          </li>
+        
+          <li style="background: #F6F4EE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 700; color: #4A5872; letter-spacing: 0.04em"><span>WEEK 5</span><span>~470 MI</span></div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Home to Lexington</div>
+            <div style="font-size: 16px; line-height: 1.5; color: #4A5872">St. Louis, Louisville and a rest day at home in Kentucky.</div>
+          </li>
+        
+          <li style="background: #F6F4EE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 700; color: #4A5872; letter-spacing: 0.04em"><span>WEEK 6</span><span>~602 MI</span></div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">To the Atlantic</div>
+            <div style="font-size: 16px; line-height: 1.5; color: #4A5872">West Virginia, the Blue Ridge, Richmond and Virginia Beach.</div>
+          </li>
+        
+      </ol>
+    </div>
+  </section>
+
+  <!-- Updates -->
+  <section id="updates" style="padding: 96px 24px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px">From the road</h2>
+        <div style="font-size: 16px; color: #4A5872">Daily posts start May 6</div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+        <article style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+          <div style="aspect-ratio: 4 / 3; background: #E6E2D6; display: flex; align-items: center; justify-content: center; color: #6B7891; font-size: 15px">[DAY PHOTO]</div>
+          <div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
+            <div style="font-size: 14px; font-weight: 700; color: #4A5872">DAY 1 · MAY 6</div>
+            <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Wheel in the Pacific</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A5872">[UPDATE: miles ridden, where you're camping, running total]</p>
+          </div>
+        </article>
+        <article style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+          <div style="aspect-ratio: 4 / 3; background: #E6E2D6; display: flex; align-items: center; justify-content: center; color: #6B7891; font-size: 15px">[DAY PHOTO]</div>
+          <div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
+            <div style="font-size: 14px; font-weight: 700; color: #4A5872">DAY 17 · MAY 22</div>
+            <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Over Monarch Pass</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A5872">[UPDATE: the highest point of the trip, 11,312 ft]</p>
+          </div>
+        </article>
+        <article style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+          <div style="aspect-ratio: 4 / 3; background: #E6E2D6; display: flex; align-items: center; justify-content: center; color: #6B7891; font-size: 15px">[DAY PHOTO]</div>
+          <div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
+            <div style="font-size: 14px; font-weight: 700; color: #4A5872">DAY 33 · JUNE 7</div>
+            <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Home in Lexington</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A5872">[UPDATE: riding through home, thanks to Lexington supporters]</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsors -->
+  <section aria-labelledby="sponsors-h" style="background: #FFFFFF; padding: 80px 24px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+      <h2 id="sponsors-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Thank you to our sponsors</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
+        <div style="height: 96px; border-radius: 14px; border: 2px dashed #B9B3A3; display: flex; align-items: center; justify-content: center; color: #6B7891; font-size: 15px">[SPONSOR LOGO]</div>
+        <div style="height: 96px; border-radius: 14px; border: 2px dashed #B9B3A3; display: flex; align-items: center; justify-content: center; color: #6B7891; font-size: 15px">[SPONSOR LOGO]</div>
+        <div style="height: 96px; border-radius: 14px; border: 2px dashed #B9B3A3; display: flex; align-items: center; justify-content: center; color: #6B7891; font-size: 15px">[SPONSOR LOGO]</div>
+        <div style="height: 96px; border-radius: 14px; border: 2px dashed #B9B3A3; display: flex; align-items: center; justify-content: center; color: #6B7891; font-size: 15px">[SPONSOR LOGO]</div>
+      </div>
+      <p style="margin: 0; font-size: 16px; color: #4A5872">Want your business on the jersey for all 3,244 miles? <a href="mailto:[YOUR EMAIL]">Email me</a> about sponsoring a state ($250) or the jersey ($500).</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section aria-labelledby="faq-h" style="padding: 96px 24px">
+    <div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+      <h2 id="faq-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px">Questions</h2>
+      
+        <div style="border-top: 2px solid #E6E2D6; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 700">Where does my money go?</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5872">Straight to Junior Achievement of the Bluegrass through their donation page. I never touch the money.</p>
+        </div>
+      
+        <div style="border-top: 2px solid #E6E2D6; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 700">Who is paying for the trip?</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5872">I am. 100% of donations go to JA.</p>
+        </div>
+      
+        <div style="border-top: 2px solid #E6E2D6; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 700">Is my gift tax-deductible?</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5872">Yes. JA is a nonprofit and sends a receipt for your donation.</p>
+        </div>
+      
+        <div style="border-top: 2px solid #E6E2D6; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 700">How can I follow along?</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5872">Check the updates here or follow [YOUR INSTAGRAM] for daily posts from the road.</p>
+        </div>
+      
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: #13213C; color: #D9DEE8; padding: 56px 24px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #F6F4EE">PACIFIC → ATLANTIC</div>
+        <div style="font-size: 15px">A personal fundraiser by Carter [LAST NAME] for Junior Achievement of the Bluegrass.</div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px">
+        <a href="#give" style="color: #F6F4EE">Donate</a>
+        <a href="#updates" style="color: #F6F4EE">Updates</a>
+        <a href="mailto:[YOUR EMAIL]" style="color: #F6F4EE">Contact</a>
+        <a href="https://[YOUR INSTAGRAM]" style="color: #F6F4EE">Instagram</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+// ===== EDIT THESE TWO LINES TO UPDATE THE SITE =====
+var RAISED = 0;            // dollars raised so far
+var DONATE_URL = "#donate"; // paste your JA fundraising page link here
+// ===================================================
+(function(){
+  var goal=3244, pct=Math.min(100,Math.round(RAISED/goal*100));
+  document.getElementById('raised').textContent=RAISED.toLocaleString('en-US');
+  document.getElementById('milesSp').textContent=Math.min(RAISED,goal).toLocaleString('en-US');
+  document.getElementById('fill').style.width=pct+'%';
+  document.getElementById('bar').setAttribute('aria-valuenow',RAISED);
+  if(DONATE_URL!=="#donate"){document.querySelectorAll('a[href="#donate"]').forEach(function(a){a.href=DONATE_URL;a.target="_blank";a.rel="noopener";});}
+  var r=document.getElementById('miles');
+  function upd(){var m=+r.value;document.querySelectorAll('.pm').forEach(function(e){e.textContent=m;});
+    document.getElementById('pd').textContent = m>=81 ? (Math.round(m/81*10)/10)+' days' : Math.max(1,Math.round(m/81*24))+' hours';}
+  r.addEventListener('input',upd);upd();
+})();
+</script>
+</body>
+</html>
