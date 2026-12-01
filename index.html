@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ride For Students</title>
-<meta name="description" content="Carter is biking 3,436 miles from San Francisco to Virginia Beach to raise $3,436 for Junior Achievement of the Bluegrass.">
+<meta name="description" content="Carter is biking 3,440 miles from San Francisco to Virginia Beach to raise $3,440 for Junior Achievement of the Bluegrass.">
 <style>
 :root{
   --ink:#14213D;      /* navy */
@@ -42,32 +42,23 @@ header .wrap{display:flex;gap:var(--s2);align-items:center;justify-content:space
 header .btn{min-height:44px;font-size:16px;background:var(--white);color:var(--ink);border-color:var(--white)}
 header .btn:hover,header .btn:focus-visible{background:transparent;color:var(--white)}
 
-/* hero */
-.hero{border-top:0;padding:var(--s6) 0 var(--s7)}
-.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--s5);align-items:end}
-.hero h1{font-size:80px}
-.hero .lede{font-size:21px;max-width:560px;margin:var(--s3) 0 var(--s4)}
-.hero .dates{margin-bottom:var(--s3)}
+/* hero: story on the left, donation card on the right */
+.hero{padding:var(--s5) 0 var(--s6)}
+.hero .wrap{display:grid;grid-template-columns:1fr 380px;gap:var(--s5);align-items:stretch}
+.hero h1{font-size:64px;margin-top:-.12em}
+.hero .lede{font-size:18px;max-width:680px;margin:var(--s2) 0 0}
+.hero .lede p:last-child{margin-bottom:0}
+.side{display:flex;flex-direction:column;gap:var(--s3);height:100%}
+.side .photo{flex:1 1 auto;min-height:260px;aspect-ratio:auto}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
 .photo{aspect-ratio:4/5;border:3px solid var(--ink);background:var(--sand);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:var(--s3)}
-.btns{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.ghead{margin:0;font-size:28px;line-height:1.1}
+.gdesc{margin:0;font-size:16px}
 
 
-/* why */
-.story .wrap{display:grid;grid-template-columns:1fr 2fr;gap:var(--s5)}
-.story .body{max-width:640px}
 
-/* ways to give: tiers + donation card side by side */
-.give-grid{display:grid;grid-template-columns:1fr 400px;gap:var(--s5);align-items:start}
-.tiers{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.tiers li{display:grid;grid-template-columns:110px 1fr auto;gap:var(--s3);align-items:center;padding:var(--s3) 0;border-bottom:1px solid var(--ink)}
-.tiers .amt{font-weight:700;font-size:44px;line-height:1}
-.tiers h3{margin:0;font-size:20px;font-weight:700}
-.tiers p{margin:0;color:var(--muted);font-size:17px}
-.tiers .btn{background:transparent;color:var(--ink);white-space:nowrap}
-.tiers .btn:hover,.tiers .btn:focus-visible{background:var(--ink);color:var(--white)}
-.small{font-size:15px;color:var(--muted);margin-top:var(--s3)}
 
-.gcard{position:sticky;top:var(--s3);background:var(--white);border:3px solid var(--ink);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.gcard{background:var(--white);border:3px solid var(--ink);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
 .gtop{display:flex;gap:var(--s2);align-items:center}
 .ring{width:72px;height:72px;flex:none;position:relative}
 .ring svg{transform:rotate(-90deg);display:block}
@@ -76,6 +67,7 @@ header .btn:hover,header .btn:focus-visible{background:transparent;color:var(--w
 .gsmall{font-size:20px}
 .gof{color:var(--muted);font-size:16px}
 .gcard .btn{width:100%}
+
 .glabel{display:flex;justify-content:space-between;margin:var(--s1) 0 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .dlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .dlist li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--sand)}
@@ -89,13 +81,6 @@ header .btn:hover,header .btn:focus-visible{background:transparent;color:var(--w
 /* route */
 .mapembed{border:3px solid var(--ink);background:var(--sand)}
 
-/* gear */
-.gear-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s5);align-items:start}
-.gear{margin:0;border-top:1px solid var(--ink)}
-.gear div{display:grid;grid-template-columns:150px 1fr;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--ink)}
-.gear dt{font-weight:700}
-.gear dd{margin:0;color:var(--muted)}
-.gear .total dt,.gear .total dd{color:var(--ink);font-weight:700}
 
 /* updates */
 .log{list-style:none;margin:0;padding:0}
@@ -139,14 +124,11 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 #qrImg img,#qrImg canvas{width:220px;height:220px}
 
 @media (max-width:860px){
-  .hero .wrap,.story .wrap,.give-grid,.gear-grid{grid-template-columns:1fr}
-  .hero h1{font-size:52px}
+  .hero .wrap{grid-template-columns:1fr}
+  .side .photo{aspect-ratio:4/5;flex:none}
+  .hero h1{font-size:44px}
   h2.display{font-size:38px}
-  .gcard{position:static}
-  .tiers li{grid-template-columns:1fr;gap:var(--s1)}
-  .tiers .btn{justify-self:start;margin-top:var(--s1)}
-  .gear div{grid-template-columns:1fr;gap:2px}
-  .log li{grid-template-columns:1fr;gap:var(--s1)}
+      .log li{grid-template-columns:1fr;gap:var(--s1)}
   .sd-grid{grid-template-columns:repeat(2,1fr)}
   .sd{padding:var(--s3)}
 }
@@ -157,59 +139,26 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 <header>
   <div class="wrap">
     <div class="logo">Ride For Students</div>
-    <a class="btn" href="#give">Donate</a>
+    <a class="btn" href="donate.html">Donate</a>
   </div>
 </header>
 
-<section class="hero" style="background:var(--paper)">
+<section class="hero">
   <div class="wrap">
-    <div>
-      <h1 class="display ph">(Insert Headline)</h1>
-      <p class="lede ph">(Insert Description)</p>
-      <div class="btns">
-        <a class="btn" href="#give">Ways to give</a>
-        <a class="btn alt" href="#route">See my route</a>
+    <div class="hero-main">
+      <h1 class="display">Biking from Pacific to Atlantic for Kentucky Students</h1>
+      <div class="lede">
+        <p>Hi, my name is Carter Overtoom, and I&#39;m a student majoring in Finance and Accounting at the University of Kentucky. This summer, I&#39;m biking across America to raise money for Junior Achievement of the Bluegrass. Junior Achievement (JA) is a nationwide nonprofit organization that provides students of all backgrounds with educational and workforce opportunities to foster economic mobility.</p>
+        <p>In high school, I participated in my local JA&#39;s leadership program, where I, along with peers from schools across Lexington, met with local business and government leaders to discuss issues like the lack of housing in Lexington and brainstorm solutions. I came out of the program feeling actual ownership in my city and believing I could really make a difference. However, if not for the need-based scholarship I received, I wouldn&#39;t have had this impactful opportunity.</p>
+        <p>My experience came from just one program at one JA, but experiences like mine happen in communities all over the country. JA has other programs too, like JA Biztown, where elementary students operate a simulated town, and the JA Stock Market Challenge, something I also participated in, which teaches investing.</p>
+        <p>On my ride, I&#39;ll travel 3,440 miles from San Francisco, CA to Virginia Beach, VA to raise $3,440 for JA of the Bluegrass, one dollar for every mile, so more students can have the same experience I did. Please consider donating and following along through this website.</p>
       </div>
     </div>
-    <div class="photo">(Insert Photo)</div>
-  </div>
-</section>
-
-<section id="give">
-  <div class="wrap">
-    <h2 class="display">Ways To Give</h2>
-    <div class="give-grid">
-      <div>
-        <ul class="tiers">
-          <li>
-            <div class="amt">1¢</div>
-            <div><h3>A penny a mile</h3><p class="ph">(Insert Description)</p></div>
-            <a class="btn" href="#donate">Give $34.36</a>
-          </li>
-          <li>
-            <div class="amt">5¢</div>
-            <div><h3>A nickel a mile</h3><p class="ph">(Insert Description)</p></div>
-            <a class="btn" href="#donate">Give $171.80</a>
-          </li>
-          <li>
-            <div class="amt">10¢</div>
-            <div><h3>A dime a mile</h3><p class="ph">(Insert Description)</p></div>
-            <a class="btn" href="#donate">Give $343.60</a>
-          </li>
-          <li>
-            <div class="amt">Any</div>
-            <div><h3>Any amount</h3><p class="ph">(Insert Description)</p></div>
-            <a class="btn" href="#donate">Give any amount</a>
-          </li>
-          <li>
-            <div class="amt">$500</div>
-            <div><h3>Jersey sponsor</h3><p class="ph">(Insert Description)</p></div>
-            <a class="btn" href="#donate">Give $500</a>
-          </li>
-        </ul>
-      </div>
-
+    <div class="side">
+      <div class="photo">(Insert Photo)</div>
       <aside class="gcard" id="donate" aria-label="Donations">
+        <h2 class="ghead" id="give">Ways To Give</h2>
+        <p class="ph gdesc">(Insert Description)</p>
         <div class="gtop">
           <div class="ring" role="progressbar" aria-label="Percent of goal raised" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
             <svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#EEF0F4" stroke-width="8"/><circle id="ringfill" cx="36" cy="36" r="30" fill="none" stroke="#14213D" stroke-width="8" stroke-dasharray="188.5" stroke-dashoffset="188.5"/></svg>
@@ -217,11 +166,10 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
           </div>
           <div>
             <div class="graised">$<span id="raised">0</span> <span class="gsmall">raised</span></div>
-            <div class="gof">of $3,436 goal · <span id="count">0</span> donations</div>
+            <div class="gof">of $3,440 goal · <span id="count">0</span> donations</div>
           </div>
         </div>
-        <div class="gof"><span id="pledges">0</span> of 100 penny-a-mile pledges</div>
-        <a class="btn" href="#donate">Donate now</a>
+        <a class="btn" href="donate.html" id="donateBtn">Donate now</a>
         <button class="btn alt" type="button" id="share">Share</button>
         <p class="glabel"><span>Recent donations</span><span id="recentCount"></span></p>
         <ul class="dlist" id="dlist"></ul>
@@ -236,6 +184,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
     <h2 class="display" id="sponsors-h">Sponsors</h2>
     <div class="logos"><div>(Insert Logo)</div><div>(Insert Logo)</div><div>(Insert Logo)</div><div>(Insert Logo)</div></div>
     <p class="ph">(Insert Description)</p>
+    <a class="btn alt" href="mailto:[YOUR EMAIL]?subject=Jersey%20sponsor">Become a jersey sponsor ($500)</a>
   </div>
 </section>
 
@@ -244,25 +193,6 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
     <h2 class="display">My Route</h2>
     <p class="ph" style="max-width:720px">(Insert Description)</p>
     <div class="mapembed"><iframe src="https://ridewithgps.com/embeds?type=route&amp;id=58008951&amp;sampleGraph=true" title="Full route map on Ride with GPS" loading="lazy" style="width:1px;min-width:100%;height:700px;border:none;display:block" scrolling="no"></iframe></div>
-  </div>
-</section>
-
-<section id="gear">
-  <div class="wrap">
-    <h2 class="display">My Gear</h2>
-    <div class="gear-grid">
-      <dl class="gear">
-        <div><dt>Bike</dt><dd>(Insert Description)</dd></div>
-        <div><dt>Bags</dt><dd>(Insert Description)</dd></div>
-        <div><dt>Pedals</dt><dd>(Insert Description)</dd></div>
-        <div><dt>Shelter</dt><dd>(Insert Description)</dd></div>
-        <div><dt>Sleep</dt><dd>(Insert Description)</dd></div>
-        <div><dt>Water</dt><dd>(Insert Description)</dd></div>
-        <div><dt>Navigation</dt><dd>(Insert Description)</dd></div>
-        <div class="total"><dt>Total weight</dt><dd>(Insert Description)</dd></div>
-      </dl>
-      <div class="photo">(Insert Photo)</div>
-    </div>
   </div>
 </section>
 
@@ -325,29 +255,17 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
   </div>
 </footer>
 
+<script src="config.js"></script>
 <script>
-// ===== EDIT THIS PART TO UPDATE THE SITE =====
-var DONATE_URL = "#donate"; // paste your JA fundraising page link here
-
-// Add each gift as it comes in, NEWEST AT THE TOP. The total, the ring,
-// the donation count and the list all update from this.
-// Use "Anonymous" for anyone who doesn't want their name shown.
-var DONORS = [
-  // {name: "Aja Yee", amount: 50, date: "Feb 3"},
-  // {name: "Anonymous", amount: 25, date: "Feb 2"},
-];
-// ==============================================
 (function(){
-  var goal=3436;
+  var goal=3440;
   var RAISED=DONORS.reduce(function(s,d){return s+(+d.amount||0);},0);
   var pct=Math.min(100,Math.round(RAISED/goal*100));
   document.getElementById('raised').textContent=Math.round(RAISED).toLocaleString('en-US');
   document.getElementById('count').textContent=DONORS.length.toLocaleString('en-US');
-  document.getElementById('pledges').textContent=Math.floor(RAISED/34.36);
   document.getElementById('pct').textContent=pct+'%';
   document.getElementById('ringfill').setAttribute('stroke-dashoffset',(188.5*(1-pct/100)).toFixed(1));
   document.getElementById('bar').setAttribute('aria-valuenow',pct);
-  if(DONATE_URL!=="#donate"){document.querySelectorAll('a[href="#donate"]').forEach(function(a){a.href=DONATE_URL;a.target="_blank";a.rel="noopener";});}
   var list=document.getElementById('dlist'),more=document.getElementById('seeall'),SHOW=5;
   var top=DONORS.reduce(function(m,d,i){return (+d.amount>(m<0?-1:+DONORS[m].amount))?i:m;},-1);
   function esc(t){var e=document.createElement('span');e.textContent=t;return e.innerHTML;}
@@ -363,7 +281,7 @@ var DONORS = [
   document.getElementById('recentCount').textContent=DONORS.length?DONORS.length+' total':'';
   // ----- Share window -----
   var SITE_URL='https://rideforstudents.org';
-  var SHARE_TEXT='Carter is biking 3,436 miles coast to coast to raise money for Junior Achievement of the Bluegrass. Pledge a penny a mile:';
+  var SHARE_TEXT='Carter is biking 3,440 miles coast to coast to raise money for Junior Achievement of the Bluegrass. Pledge a penny a mile:';
   var dlg=document.getElementById('shareDlg'),u=encodeURIComponent(SITE_URL),t=encodeURIComponent(SHARE_TEXT),tu=encodeURIComponent(SHARE_TEXT+' '+SITE_URL);
   var links={
     email:'mailto:?subject='+encodeURIComponent('Ride For Students')+'&body='+tu,
