@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ride For Students</title>
+<meta name="description" content="Carter is biking 3,440 miles from San Francisco to Virginia Beach to raise $3,440 for Junior Achievement of the Bluegrass.">
+<style>
+:root{
+  --ink:#14213D;      /* navy */
+  --paper:#FFFFFF;    /* white */
+  --muted:#5B6477;    /* navy, lighter */
+  --white:#FFFFFF;
+  --sand:#EEF0F4;     /* navy tint */
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.6}
+a{color:var(--ink);text-underline-offset:3px}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s3)}
+.display{font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+.label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h2.display{font-size:48px;margin-bottom:var(--s4)}
+section{padding:var(--s6) 0}
+p{margin:0 0 var(--s2)}
+.ph{color:var(--muted)}
+
+/* buttons: solid, change color on hover */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s3);border:3px solid var(--ink);background:var(--ink);color:var(--white);font-weight:700;text-decoration:none;font-size:17px;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--white);color:var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover,.btn.alt:focus-visible{background:var(--ink);color:var(--white)}
+
+/* top bar */
+header{background:var(--ink);color:var(--paper)}
+header .wrap{display:flex;gap:var(--s2);align-items:center;justify-content:space-between;padding-top:var(--s2);padding-bottom:var(--s2)}
+.logo{font-weight:700;font-size:22px;letter-spacing:.01em}
+header .btn{min-height:44px;font-size:16px;background:var(--white);color:var(--ink);border-color:var(--white)}
+header .btn:hover,header .btn:focus-visible{background:transparent;color:var(--white)}
+
+/* hero: story on the left, donation card on the right */
+.hero{padding:var(--s5) 0 var(--s6)}
+.hero .wrap{display:grid;grid-template-columns:1fr 380px;gap:var(--s5);align-items:stretch}
+.hero h1{font-size:64px;margin-top:-.12em}
+.hero .lede{font-size:18px;max-width:680px;margin:var(--s2) 0 0}
+.hero .lede p:last-child{margin-bottom:0}
+.side{display:flex;flex-direction:column;gap:var(--s3);height:100%}
+.side .photo{flex:1 1 auto;min-height:260px;aspect-ratio:auto}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo{aspect-ratio:4/5;border:3px solid var(--ink);background:var(--sand);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:var(--s3)}
+.ghead{margin:0;font-size:28px;line-height:1.1}
+.gdesc{margin:0;font-size:16px}
+
+
+
+
+.gcard{background:var(--white);border:3px solid var(--ink);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.gtop{display:flex;gap:var(--s2);align-items:center}
+.ring{width:72px;height:72px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.graised{font-weight:700;font-size:40px;line-height:1}
+.gsmall{font-size:20px}
+.gof{color:var(--muted);font-size:16px}
+.gcard .btn{width:100%}
+
+.glabel{display:flex;justify-content:space-between;margin:var(--s1) 0 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.dlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.dlist li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--sand)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-weight:700}
+.dname{font-weight:700;line-height:1.3}
+.dmeta{font-size:15px;color:var(--muted);line-height:1.3}
+.tag{display:inline-block;white-space:nowrap;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:var(--white);padding:2px 6px;margin-left:6px}
+.dempty{color:var(--muted);font-size:16px;padding:12px 0;border-bottom:1px solid var(--sand);display:block!important}
+.seeall{background:none;border:0;padding:0;min-height:44px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
+
+/* route */
+.mapembed{border:3px solid var(--ink);background:var(--sand)}
+
+
+/* updates */
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:160px 1fr;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--ink)}
+.log li:first-child{border-top:1px solid var(--ink)}
+.log h3{margin:0 0 var(--s1);font-size:22px;font-weight:700}
+.log p{margin:0;color:var(--muted)}
+
+/* sponsors */
+.logos{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}
+.logos > *{flex:1 1 180px;height:96px;border:2px dashed var(--muted);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px;text-decoration:none;padding:var(--s2)}
+.logos a{border:3px solid var(--ink);background:var(--white)}
+.logos img{max-height:100%;max-width:100%;object-fit:contain}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin:var(--s3) 0 var(--s2)}
+.tier{background:var(--sand);border:3px solid var(--ink);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.tier.top{background:var(--ink);color:var(--white)}
+.tier h3{margin:0;font-size:22px}
+.tier .price{font-size:40px;font-weight:700;line-height:1}
+.tier .only{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.tier ul{margin:0;padding-left:20px;flex:1}
+.tier li{margin-bottom:var(--s1)}
+.tier .btn{width:100%}
+.tier.top .btn{background:var(--white);color:var(--ink);border-color:var(--white)}
+.tier.top .btn:hover,.tier.top .btn:focus-visible{background:transparent;color:var(--white)}
+.deadline{font-weight:700;margin:0}
+@media (max-width:860px){.tiers{grid-template-columns:1fr}}
+
+/* q&a */
+details{border-bottom:1px solid var(--ink);padding:var(--s2) 0}
+details:first-of-type{border-top:1px solid var(--ink)}
+summary{cursor:pointer;font-weight:700;font-size:20px;min-height:44px;display:flex;align-items:center}
+details p{color:var(--muted);margin:var(--s1) 0 0}
+
+footer{background:var(--ink);color:var(--white);padding:var(--s5) 0;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:space-between;align-items:center}
+footer a{color:var(--white)}
+footer .links{display:flex;flex-wrap:wrap;gap:var(--s3)}
+
+/* share window */
+dialog#shareDlg{border:3px solid var(--ink);padding:0;max-width:640px;width:calc(100% - 32px);background:var(--white);color:var(--ink)}
+dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
+.sd{padding:var(--s4);position:relative}
+.sd h2{margin:0 0 var(--s1);font-size:30px;line-height:1.15;padding-right:var(--s5)}
+.sd-sub{color:var(--muted);font-size:16px}
+.sd-x{position:absolute;top:var(--s2);right:var(--s2);width:44px;height:44px;border:0;background:none;font-size:32px;line-height:1;cursor:pointer;color:var(--ink)}
+.sd-label{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:var(--s1)}
+.sd-copy{display:flex;gap:var(--s1)}
+.sd-copy input{flex:1;min-width:0;min-height:48px;border:3px solid var(--ink);padding:0 var(--s2);font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.sd-status{min-height:24px;font-size:15px;font-weight:700;margin:var(--s1) 0 var(--s2)}
+.sd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1)}
+.sb{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:var(--s1) var(--s2);border:2px solid var(--ink);background:var(--white);color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-decoration:none;text-align:left;cursor:pointer}
+.sb:hover,.sb:focus-visible{background:var(--sand)}
+.sb small{font-weight:400;font-size:13px;color:var(--muted)}
+.sb-more{width:100%;margin-top:var(--s1);text-align:center;align-items:center}
+.sd-qr{margin-top:var(--s3);display:flex;flex-direction:column;align-items:center;gap:var(--s2)}
+#qrImg img,#qrImg canvas{width:220px;height:220px}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .side .photo{aspect-ratio:4/5;flex:none}
+  .hero h1{font-size:44px}
+  h2.display{font-size:38px}
+      .log li{grid-template-columns:1fr;gap:var(--s1)}
+  .sd-grid{grid-template-columns:repeat(2,1fr)}
+  .sd{padding:var(--s3)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Ride For Students</div>
+    <a class="btn" href="donate.html">Donate</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-main">
+      <h1 class="display">Biking Across America for Kentucky Students</h1>
+      <div class="lede">
+        <p>Hi, my name is Carter Overtoom, and I&#39;m a student majoring in Finance and Accounting at the University of Kentucky. This summer, I&#39;m biking across America to raise money for Junior Achievement of the Bluegrass. Junior Achievement (JA) is a nationwide nonprofit organization that provides students of all backgrounds with educational and workforce opportunities to foster economic mobility.</p>
+        <p>In high school, I participated in my local JA&#39;s leadership program, where I, along with peers from schools across Lexington, met with local business and government leaders to discuss issues like the lack of housing in Lexington and brainstorm solutions. I came out of the program feeling actual ownership in my city and believing I could really make a difference. However, if not for the need-based scholarship I received, I wouldn&#39;t have had this impactful opportunity.</p>
+        <p>My experience came from just one program at one JA, but experiences like mine happen in communities all over the country. JA has other programs too, like JA Biztown, where elementary students operate a simulated town, and the JA Stock Market Challenge, something I also participated in, which teaches investing.</p>
+        <p>On my ride, I&#39;ll travel 3,440 miles from San Francisco, CA to Virginia Beach, VA to raise $3,440 for JA of the Bluegrass, one dollar for every mile, so more students can have the same experience I did. Please consider donating and following along through this website.</p>
+      </div>
+    </div>
+    <div class="side">
+      <div class="photo">(Insert Photo)</div>
+      <aside class="gcard" id="donate" aria-label="Donations">
+        <h2 class="ghead" id="give">Ways To Give</h2>
+        <p class="ph gdesc">(Insert Description)</p>
+        <div class="gtop">
+          <div class="ring" role="progressbar" aria-label="Percent of goal raised" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+            <svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#EEF0F4" stroke-width="8"/><circle id="ringfill" cx="36" cy="36" r="30" fill="none" stroke="#14213D" stroke-width="8" stroke-dasharray="188.5" stroke-dashoffset="188.5"/></svg>
+            <span id="pct">0%</span>
+          </div>
+          <div>
+            <div class="graised">$<span id="raised">0</span> <span class="gsmall">raised</span></div>
+            <div class="gof">of $3,440 goal · <span id="count">0</span> donations</div>
+          </div>
+        </div>
+        <a class="btn" href="donate.html" id="donateBtn">Donate now</a>
+        <button class="btn alt" type="button" id="share">Share</button>
+        <p class="glabel"><span>Recent donations</span><span id="recentCount"></span></p>
+        <ul class="dlist" id="dlist"></ul>
+        <button class="seeall" type="button" id="seeall" hidden>See all donations</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="sponsors-h">
+  <div class="wrap">
+    <h2 class="display" id="sponsors-h">Sponsors</h2>
+    <div class="logos" id="logos"><div>(Insert Logo)</div><div>(Insert Logo)</div><div>(Insert Logo)</div><div>(Insert Logo)</div></div>
+    <p>If you&#39;re a business owner or a representative for a business and would like to support Junior Achievement of the Bluegrass by sponsoring my trip across America, please look at the tiers below.</p>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Sleeve Sponsor</h3>
+        <div class="price">$250</div>
+        <ul><li>Small logo on the jersey sleeve or back</li><li>Logo on this website</li></ul>
+        <a class="btn alt sbtn" data-tier="Sleeve Sponsor" href="#">Become a Sponsor</a>
+      </div>
+      <div class="tier">
+        <h3>Jersey Sponsor</h3>
+        <div class="price">$500</div>
+        <ul><li>Large logo on the jersey front or back</li><li>Logo on this website</li><li>Thank-you post from the road</li></ul>
+        <a class="btn alt sbtn" data-tier="Jersey Sponsor" href="#">Become a Sponsor</a>
+      </div>
+      <div class="tier top">
+        <h3>Presenting Sponsor</h3>
+        <div class="price">$1,000</div>
+        <ul><li>Top-chest logo on the jersey</li><li>&ldquo;Ride For Students, presented by&rdquo; your name on this website</li><li>Shoutout in every update</li><li><strong>Only 1 available</strong></li></ul>
+        <a class="btn sbtn" data-tier="Presenting Sponsor" href="#">Become a Sponsor</a>
+      </div>
+    </div>
+    <p class="deadline">Sponsor by March 15 to be on the jersey.</p>
+  </div>
+</section>
+
+<section id="route" style="background:var(--white)">
+  <div class="wrap">
+    <h2 class="display">My Route</h2>
+    <p>Along with my bike and gear checked onto the plane, I will take a one-way flight to San Francisco, CA on May 5th. I&#39;ll travel to a local bike shop to get everything assembled and rest for the night at a local motel. In the morning, on May 6th, starting from Ocean Beach, San Francisco, CA, the most Western point, I&#39;ll start my solo 43-day, 3,440-mile biking trek across America. I will travel through 11 states: California, Nevada, Utah, Colorado, Kansas, Missouri, Illinois, Indiana, Kentucky, West Virginia, Virginia. I will finish at the Atlantic in Virginia Beach, VA on June 17th. I will average 86 miles a day, and I have 3 rest days planned, including when I will pass through Lexington for a media day.</p>
+    <p>I&#39;ll take advantage of public lands and free spots to camp, instead of motels. If there isn&#39;t a safe place to camp, I have the app Warmshowers where homeowners host bikers, providing a warm bed and oftentimes food. I recently got a Planet Fitness membership, so I planned my routes strategically so I could take a warm shower every few days. I also have the app Ride with GPS, so I&#39;ll be able to access my routes without cell service.</p>
+    <p>For safety, my family will have my live location at all times, and I can call for help with no cell service. I will have bright front and rear lights on my bike and a helmet mirror to watch for cars behind me. Of course, I&#39;ll also wear a helmet. Lastly, I will carry a repair kit and enough water.</p>
+    <div class="mapembed"><iframe src="https://ridewithgps.com/embeds?type=route&amp;id=58008951&amp;sampleGraph=true" title="Full route map on Ride with GPS" loading="lazy" style="width:1px;min-width:100%;height:700px;border:none;display:block" scrolling="no"></iframe></div>
+  </div>
+</section>
+
+
+<section id="updates" style="padding-bottom:0">
+  <div class="wrap">
+    <h2 class="display">Updates</h2>
+    <p>If you&#39;re interested in following along, follow me on <a href="https://www.instagram.com/rideforstudents/" target="_blank" rel="noopener">Instagram</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 class="display" id="faq-h">Q&amp;A</h2>
+    <details><summary>Am I crazy?</summary><p>Yes, but I&#39;m also prepared.</p></details>
+    <details><summary>Where do my donations go?</summary><p>100% of your donations go to Junior Achievement of the Bluegrass.</p></details>
+    <details><summary>Is my donation tax-deductible?</summary><p>Yes, JA of the Bluegrass is a 501(c)(3) nonprofit, so your donation is tax deductible.</p></details>
+    <details><summary>Who pays for the trip?</summary><p>I&#39;m paying for the trip completely out of my pocket, so that 100% of the donations can go directly to JA of the Bluegrass.</p></details>
+    <details><summary>How can I follow along?</summary><p>Follow me on Instagram <a href="https://www.instagram.com/rideforstudents/" target="_blank" rel="noopener">@rideforstudents</a>, where I&#39;ll post frequent updates.</p></details>
+  </div>
+</section>
+
+<dialog id="shareDlg" aria-labelledby="shareH">
+  <div class="sd">
+    <button class="sd-x" id="shareClose" type="button" aria-label="Close">&times;</button>
+    <h2 id="shareH">Share the ride</h2>
+    <p class="sd-sub">Every share helps. Copy the link, make a QR code, or post it where your friends will see it.</p>
+    <label class="sd-label" for="shareUrl">Link</label>
+    <div class="sd-copy"><input id="shareUrl" type="text" readonly><button class="btn" id="copyBtn" type="button">Copy</button></div>
+    <p class="sd-status" id="shareStatus" role="status" aria-live="polite"></p>
+    <div class="sd-grid">
+      <button class="sb" id="qrBtn" type="button">QR code</button>
+      <a class="sb" data-share="email" href="#">Email</a>
+      <a class="sb" data-share="text" href="#">Text message</a>
+      <a class="sb" data-share="whatsapp" href="#">WhatsApp</a>
+      <a class="sb" data-share="facebook" href="#">Facebook</a>
+      <button class="sb" id="igBtn" type="button">Instagram<small>Copies the link for your story or bio</small></button>
+      <a class="sb" data-share="linkedin" href="#">LinkedIn</a>
+      <a class="sb" data-share="x" href="#">X</a>
+      <a class="sb" data-share="bluesky" href="#">Bluesky</a>
+    </div>
+    <button class="sb sb-more" id="moreBtn" type="button" hidden>More options on this device</button>
+    <div class="sd-qr" id="qrBox" hidden>
+      <div id="qrImg"></div>
+      <a class="btn alt" id="qrDl" download="rideforstudents-qr.png" href="#" hidden>Download QR code</a>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div>Ride For Students · 3,440 miles for Junior Achievement of the Bluegrass</div>
+    <div class="links">
+      <a href="mailto:[YOUR EMAIL]">Contact</a>
+      <a href="https://www.instagram.com/rideforstudents/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+/* sponsors: buttons open the Google Form (tier pre-filled if set); logos come from SPONSORS in config.js */
+(function(){
+  var form=(typeof SPONSOR_FORM_URL!=="undefined")?SPONSOR_FORM_URL:"";
+  var field=(typeof SPONSOR_FORM_TIER_FIELD!=="undefined")?SPONSOR_FORM_TIER_FIELD:"";
+  document.querySelectorAll(".sbtn").forEach(function(b){
+    if(form){
+      var url=form;
+      if(field){url+=(url.indexOf("?")>-1?"&":"?")+field+"="+encodeURIComponent(b.dataset.tier);}
+      b.href=url; b.target="_blank"; b.rel="noopener";
+    }else{
+      b.addEventListener("click",function(e){e.preventDefault();b.textContent="Sponsorships open soon";});
+    }
+  });
+  var list=(typeof SPONSORS!=="undefined")?SPONSORS:[];
+  if(list.length){
+    var box=document.getElementById("logos"); box.innerHTML="";
+    list.forEach(function(sp){
+      var el=document.createElement(sp.url?"a":"div");
+      if(sp.url){el.href=sp.url;el.target="_blank";el.rel="noopener";}
+      if(sp.logo){var i=document.createElement("img");i.src=sp.logo;i.alt=sp.name;el.appendChild(i);}
+      else{el.textContent=sp.name;el.style.fontWeight="700";el.style.color="var(--ink)";}
+      box.appendChild(el);
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  var goal=3440;
+  var RAISED=DONORS.reduce(function(s,d){return s+(+d.amount||0);},0);
+  var pct=Math.min(100,Math.round(RAISED/goal*100));
+  document.getElementById('raised').textContent=Math.round(RAISED).toLocaleString('en-US');
+  document.getElementById('count').textContent=DONORS.length.toLocaleString('en-US');
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('ringfill').setAttribute('stroke-dashoffset',(188.5*(1-pct/100)).toFixed(1));
+  document.getElementById('bar').setAttribute('aria-valuenow',pct);
+  var list=document.getElementById('dlist'),more=document.getElementById('seeall'),SHOW=5;
+  var top=DONORS.reduce(function(m,d,i){return (+d.amount>(m<0?-1:+DONORS[m].amount))?i:m;},-1);
+  function esc(t){var e=document.createElement('span');e.textContent=t;return e.innerHTML;}
+  function render(all){
+    if(!DONORS.length){list.innerHTML='<li class="dempty">Be the first to give. Your name shows up here.</li>';return;}
+    list.innerHTML=DONORS.slice(0,all?DONORS.length:SHOW).map(function(d,i){
+      var n=String(d.name||'Anonymous');
+      return '<li><div class="av" aria-hidden="true">'+esc(n.charAt(0).toUpperCase())+'</div><div><div class="dname">'+esc(n)+(i===top&&DONORS.length>1?'<span class="tag">Top donation</span>':'')+'</div><div class="dmeta">$'+(+d.amount).toLocaleString('en-US')+(d.date?' · '+esc(d.date):'')+'</div></div></li>';
+    }).join('');
+  }
+  render(false);
+  if(DONORS.length>SHOW){more.hidden=false;more.addEventListener('click',function(){var open=more.dataset.open==='1';render(!open);more.dataset.open=open?'0':'1';more.textContent=open?'See all donations':'Show fewer';});}
+  document.getElementById('recentCount').textContent=DONORS.length?DONORS.length+' total':'';
+  // ----- Share window -----
+  var SITE_URL='https://rideforstudents.org';
+  var SHARE_TEXT='Carter is biking 3,440 miles coast to coast to raise money for Junior Achievement of the Bluegrass. Pledge a penny a mile:';
+  var dlg=document.getElementById('shareDlg'),u=encodeURIComponent(SITE_URL),t=encodeURIComponent(SHARE_TEXT),tu=encodeURIComponent(SHARE_TEXT+' '+SITE_URL);
+  var links={
+    email:'mailto:?subject='+encodeURIComponent('Ride For Students')+'&body='+tu,
+    text:'sms:?&body='+tu,
+    whatsapp:'https://wa.me/?text='+tu,
+    facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,
+    linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+u,
+    x:'https://x.com/intent/tweet?text='+t+'&url='+u,
+    bluesky:'https://bsky.app/intent/compose?text='+tu
+  };
+  document.querySelectorAll('[data-share]').forEach(function(a){
+    var k=a.getAttribute('data-share');if(links[k]){a.href=links[k];if(k!=='email'&&k!=='text'){a.target='_blank';a.rel='noopener';}}
+  });
+  document.getElementById('shareUrl').value=SITE_URL;
+  var status=document.getElementById('shareStatus');
+  function say(msg){status.textContent=msg;clearTimeout(say.t);say.t=setTimeout(function(){status.textContent='';},3000);}
+  function copyLink(msg){
+    var inp=document.getElementById('shareUrl');
+    function fallback(){inp.focus();inp.select();try{document.execCommand('copy');say(msg);}catch(e){say('Press Ctrl+C to copy the link.');}}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(SITE_URL).then(function(){say(msg);},fallback);}else{fallback();}
+  }
+  document.getElementById('copyBtn').addEventListener('click',function(){copyLink('Link copied.');});
+  document.getElementById('igBtn').addEventListener('click',function(){copyLink('Link copied. Paste it in your Instagram story or bio.');});
+  var more=document.getElementById('moreBtn');
+  if(navigator.share){more.hidden=false;more.addEventListener('click',function(){navigator.share({title:'Ride For Students',text:SHARE_TEXT,url:SITE_URL}).catch(function(){});});}
+  var qrBox=document.getElementById('qrBox'),qrDone=false;
+  document.getElementById('qrBtn').addEventListener('click',function(){
+    qrBox.hidden=!qrBox.hidden;if(qrBox.hidden||qrDone)return;
+    function make(){
+      var holder=document.getElementById('qrImg');holder.innerHTML='';
+      new QRCode(holder,{text:SITE_URL,width:220,height:220,colorDark:'#14213D',colorLight:'#FFFFFF'});
+      setTimeout(function(){var c=holder.querySelector('canvas'),dl=document.getElementById('qrDl');if(c){dl.href=c.toDataURL('image/png');dl.hidden=false;}},200);
+      qrDone=true;
+    }
+    if(window.QRCode){make();return;}
+    var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    sc.onload=make;sc.onerror=function(){document.getElementById('qrImg').textContent='The QR code could not load. Check your connection and try again.';};
+    document.head.appendChild(sc);
+  });
+  document.getElementById('share').addEventListener('click',function(){if(dlg.showModal){dlg.showModal();}else{dlg.setAttribute('open','');}});
+  document.getElementById('shareClose').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+})();
+</script>
+</body>
+</html>
