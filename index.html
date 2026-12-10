@@ -50,6 +50,10 @@ header .btn:hover,header .btn:focus-visible{background:transparent;color:var(--w
 .hero .lede p:last-child{margin-bottom:0}
 .side{display:flex;flex-direction:column;gap:var(--s3);height:100%}
 .side .photo{flex:1 1 auto;min-height:260px;aspect-ratio:auto}
+.pfig{margin:0;flex:1 1 0;display:flex;flex-direction:column;gap:8px;min-height:0}
+.pfig .photo{flex:1 1 0;min-height:240px;position:relative;overflow:hidden}
+.pfig .photo img{position:absolute;inset:0}
+.pfig figcaption{font-size:14px;color:var(--muted);text-align:center}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 .photo{aspect-ratio:4/5;border:3px solid var(--ink);background:var(--sand);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:var(--s3)}
 .ghead{margin:0;font-size:28px;line-height:1.1}
@@ -141,6 +145,8 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:1fr}
   .side .photo{aspect-ratio:4/5;flex:none}
+  .pfig{flex:none}
+  .pfig .photo{flex:none;aspect-ratio:4/3;min-height:0}
   .hero h1{font-size:44px}
   h2.display{font-size:38px}
       .log li{grid-template-columns:1fr;gap:var(--s1)}
@@ -170,7 +176,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
       </div>
     </div>
     <div class="side">
-      <div class="photo" style="padding:0"><img src="bike.jpg" alt="My loaded touring bike with panniers"></div>
+      <figure class="pfig"><div class="photo" style="padding:0"><img src="bike.jpg" alt="Carter with his Surly touring bike" style="object-position:center 35%"></div><figcaption>Me and my Surly Disc Trucker</figcaption></figure>
       <aside class="gcard" id="donate" aria-label="Donations">
         <h2 class="ghead" id="give">Ways To Give</h2>
         <p class="ph gdesc">(Insert Description)</p>
