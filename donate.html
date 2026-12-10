@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donate | Ride For Students</title>
+<meta name="description" content="Pick your gift for Carter's 3,440-mile ride for Junior Achievement of the Bluegrass.">
+<style>
+:root{
+  --ink:#14213D;      /* navy */
+  --muted:#5B6477;    /* navy, lighter */
+  --white:#FFFFFF;
+  --sand:#EEF0F4;     /* navy tint */
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--white);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.6}
+a{color:var(--ink);text-underline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 var(--s3)}
+p{margin:0 0 var(--s2)}
+.ph{color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s3);border:3px solid var(--ink);background:var(--ink);color:var(--white);font-weight:700;text-decoration:none;font-size:17px;cursor:pointer;white-space:nowrap}
+.btn:hover,.btn:focus-visible{background:var(--white);color:var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover,.btn.alt:focus-visible{background:var(--ink);color:var(--white)}
+
+header{background:var(--ink);color:var(--white)}
+header .wrap{max-width:1120px;display:flex;gap:var(--s2);align-items:center;justify-content:space-between;padding-top:var(--s2);padding-bottom:var(--s2)}
+.logo{font-weight:700;font-size:22px;color:var(--white);text-decoration:none}
+header a.back{color:var(--white);font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+
+main{padding:var(--s6) 0}
+h1{font-size:48px;line-height:1.05;letter-spacing:-.01em;margin:0 0 var(--s2)}
+.progress{display:flex;align-items:center;gap:var(--s2);margin:var(--s3) 0 var(--s5)}
+.bar{flex:1;height:12px;background:var(--sand)}
+.bar div{height:100%;width:0;background:var(--ink)}
+.progress span{font-size:16px;color:var(--muted);white-space:nowrap}
+
+.tiers{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.tiers li{display:grid;grid-template-columns:110px 1fr auto;gap:var(--s3);align-items:center;padding:var(--s3) 0;border-bottom:1px solid var(--ink)}
+.tiers .amt{font-weight:700;font-size:40px;line-height:1}
+.tiers h2{margin:0;font-size:20px}
+.tiers p{margin:0;font-size:17px}
+.note{margin-top:var(--s3);font-weight:700;min-height:1.6em}
+.small{font-size:15px;color:var(--muted)}
+
+footer{background:var(--ink);color:var(--white);padding:var(--s5) 0;font-size:16px}
+footer .wrap{max-width:1120px;display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:space-between;align-items:center}
+footer a{color:var(--white)}
+footer .links{display:flex;flex-wrap:wrap;gap:var(--s3)}
+
+@media (max-width:700px){
+  h1{font-size:38px}
+  .tiers li{grid-template-columns:1fr;gap:var(--s1)}
+  .tiers .btn{justify-self:start;margin-top:var(--s1)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html">Ride For Students</a>
+    <a class="back" href="index.html">← Back to the ride</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Pick Your Gift</h1>
+    <p class="ph">(Insert Description)</p>
+
+    <div class="progress" aria-label="Fundraising progress">
+      <div class="bar" role="progressbar" aria-label="Percent of goal raised" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><div id="fill"></div></div>
+      <span>$<span id="raised">0</span> of $3,440</span>
+    </div>
+
+    <ul class="tiers">
+      <li>
+        <div class="amt">1¢</div>
+        <div><h2>A penny a mile</h2><p class="ph">(Insert Description)</p></div>
+        <a class="btn give" href="#">Give $34.40</a>
+      </li>
+      <li>
+        <div class="amt">5¢</div>
+        <div><h2>A nickel a mile</h2><p class="ph">(Insert Description)</p></div>
+        <a class="btn give" href="#">Give $172</a>
+      </li>
+      <li>
+        <div class="amt">10¢</div>
+        <div><h2>A dime a mile</h2><p class="ph">(Insert Description)</p></div>
+        <a class="btn give" href="#">Give $344</a>
+      </li>
+      <li>
+        <div class="amt">Any</div>
+        <div><h2>Any amount</h2><p class="ph">(Insert Description)</p></div>
+        <a class="btn give alt" href="#">Give any amount</a>
+      </li>
+    </ul>
+    <p class="note" id="donateMsg" role="status" aria-live="polite"></p>
+    <p class="small ph">(Insert Description)</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>(Insert Description)</div>
+    <div class="links">
+      <a href="mailto:[YOUR EMAIL]">Contact</a>
+      <a href="https://[YOUR INSTAGRAM]">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var goal=3440;
+  var list=(typeof DONORS!=='undefined')?DONORS:[];
+  var raised=list.reduce(function(s,d){return s+(+d.amount||0);},0);
+  var pct=Math.min(100,Math.round(raised/goal*100));
+  document.getElementById('raised').textContent=Math.round(raised).toLocaleString('en-US');
+  document.getElementById('fill').style.width=pct+'%';
+  document.getElementById('bar').setAttribute('aria-valuenow',pct);
+  var url=(typeof DONATE_URL==='string')?DONATE_URL.trim():'';
+  document.querySelectorAll('a.give').forEach(function(a){
+    if(url&&url!=='#donate'){a.href=url;a.target='_blank';a.rel='noopener';}
+    else{a.addEventListener('click',function(e){e.preventDefault();
+      document.getElementById('donateMsg').textContent='Donations open soon. The Junior Achievement donation page will be linked here.';});}
+  });
+})();
+</script>
+</body>
+</html>
