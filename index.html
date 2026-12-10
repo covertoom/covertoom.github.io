@@ -192,9 +192,6 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
         </div>
         <a class="btn" href="donate.html" id="donateBtn">Donate now</a>
         <button class="btn alt" type="button" id="share">Share</button>
-        <p class="glabel"><span>Recent donations</span><span id="recentCount"></span></p>
-        <ul class="dlist" id="dlist"></ul>
-        <button class="seeall" type="button" id="seeall" hidden>See all donations</button>
       </aside>
     </div>
   </div>
@@ -203,7 +200,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 <section aria-labelledby="sponsors-h">
   <div class="wrap">
     <h2 class="display" id="sponsors-h">Sponsors</h2>
-    <div class="logos" id="logos"><div>(Insert Logo)</div><div>(Insert Logo)</div><div>(Insert Logo)</div><div>(Insert Logo)</div></div>
+    <div class="logos" id="logos" hidden></div>
     <p>If you&#39;re a business owner or a representative for a business and would like to support Junior Achievement of the Bluegrass by sponsoring my trip across America, please look at the tiers below.</p>
     <div class="tiers">
       <div class="tier">
@@ -285,11 +282,29 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
     <div class="links">
       <a href="mailto:rideforstudents1@gmail.com">Contact</a>
       <a href="https://www.instagram.com/rideforstudents/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.gofundme.com/f/rideforstudents" target="_blank" rel="noopener">GoFundMe</a>
     </div>
   </div>
 </footer>
 
 <script src="config.js"></script>
+<script>
+/* amount raised: raised.json is updated automatically from GoFundMe by a GitHub Action */
+(function(){
+  var goal=3440;
+  function show(raised,count){
+    var pct=Math.min(100,Math.round(raised/goal*100));
+    document.getElementById('raised').textContent=Math.round(raised).toLocaleString('en-US');
+    document.getElementById('count').textContent=(count||0).toLocaleString('en-US');
+    document.getElementById('pct').textContent=pct+'%';
+    document.getElementById('ringfill').setAttribute('stroke-dashoffset',(188.5*(1-pct/100)).toFixed(1));
+    document.getElementById('bar').setAttribute('aria-valuenow',pct);
+  }
+  fetch('raised.json?t='+Date.now()).then(function(r){return r.json();})
+    .then(function(d){show(+d.raised||0,+d.donations||0);})
+    .catch(function(){show(0,0);});
+})();
+</script>
 <script>
 /* sponsors: buttons open the Google Form (tier pre-filled if set); logos come from SPONSORS in config.js */
 (function(){
@@ -306,7 +321,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
   });
   var list=(typeof SPONSORS!=="undefined")?SPONSORS:[];
   if(list.length){
-    var box=document.getElementById("logos"); box.innerHTML="";
+    var box=document.getElementById("logos"); box.innerHTML=""; box.hidden=false;
     list.forEach(function(sp){
       var el=document.createElement(sp.url?"a":"div");
       if(sp.url){el.href=sp.url;el.target="_blank";el.rel="noopener";}
@@ -319,27 +334,6 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 </script>
 <script>
 (function(){
-  var goal=3440;
-  var RAISED=DONORS.reduce(function(s,d){return s+(+d.amount||0);},0);
-  var pct=Math.min(100,Math.round(RAISED/goal*100));
-  document.getElementById('raised').textContent=Math.round(RAISED).toLocaleString('en-US');
-  document.getElementById('count').textContent=DONORS.length.toLocaleString('en-US');
-  document.getElementById('pct').textContent=pct+'%';
-  document.getElementById('ringfill').setAttribute('stroke-dashoffset',(188.5*(1-pct/100)).toFixed(1));
-  document.getElementById('bar').setAttribute('aria-valuenow',pct);
-  var list=document.getElementById('dlist'),more=document.getElementById('seeall'),SHOW=5;
-  var top=DONORS.reduce(function(m,d,i){return (+d.amount>(m<0?-1:+DONORS[m].amount))?i:m;},-1);
-  function esc(t){var e=document.createElement('span');e.textContent=t;return e.innerHTML;}
-  function render(all){
-    if(!DONORS.length){list.innerHTML='<li class="dempty">Be the first to give. Your name shows up here.</li>';return;}
-    list.innerHTML=DONORS.slice(0,all?DONORS.length:SHOW).map(function(d,i){
-      var n=String(d.name||'Anonymous');
-      return '<li><div class="av" aria-hidden="true">'+esc(n.charAt(0).toUpperCase())+'</div><div><div class="dname">'+esc(n)+(i===top&&DONORS.length>1?'<span class="tag">Top donation</span>':'')+'</div><div class="dmeta">$'+(+d.amount).toLocaleString('en-US')+(d.date?' · '+esc(d.date):'')+'</div></div></li>';
-    }).join('');
-  }
-  render(false);
-  if(DONORS.length>SHOW){more.hidden=false;more.addEventListener('click',function(){var open=more.dataset.open==='1';render(!open);more.dataset.open=open?'0':'1';more.textContent=open?'See all donations':'Show fewer';});}
-  document.getElementById('recentCount').textContent=DONORS.length?DONORS.length+' total':'';
   // ----- Share window -----
   var SITE_URL='https://rideforstudents.org';
   var SHARE_TEXT='Carter is biking 3,440 miles coast to coast to raise money for Junior Achievement of the Bluegrass. Pledge a penny a mile:';

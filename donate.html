@@ -43,6 +43,9 @@ h1{font-size:48px;line-height:1.05;letter-spacing:-.01em;margin:0 0 var(--s2)}
 .tiers .amt{font-weight:700;font-size:40px;line-height:1}
 .tiers h2{margin:0;font-size:20px}
 .tiers p{margin:0;font-size:17px}
+.tiers .total{font-weight:700;font-size:24px;white-space:nowrap;text-align:right}
+.cta{margin-top:var(--s4)}
+.btn.big{width:100%;min-height:60px;font-size:20px}
 .note{margin-top:var(--s3);font-weight:700;min-height:1.6em}
 .small{font-size:15px;color:var(--muted)}
 
@@ -54,7 +57,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:var(--s3)}
 @media (max-width:700px){
   h1{font-size:38px}
   .tiers li{grid-template-columns:1fr;gap:var(--s1)}
-  .tiers .btn{justify-self:start;margin-top:var(--s1)}
+  .tiers .total{text-align:left}
 }
 </style>
 </head>
@@ -70,46 +73,35 @@ footer .links{display:flex;flex-wrap:wrap;gap:var(--s3)}
 <main>
   <div class="wrap">
     <h1>Pick Your Gift</h1>
-    <p class="ph">(Insert Description)</p>
+    <p>Pick an amount below, then click Donate on GoFundMe and enter it there. Every dollar goes to Junior Achievement of the Bluegrass.</p>
 
-    <div class="progress" aria-label="Fundraising progress">
-      <div class="bar" role="progressbar" aria-label="Percent of goal raised" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><div id="fill"></div></div>
-      <span>$<span id="raised">0</span> of $3,440</span>
-    </div>
+
 
     <ul class="tiers">
       <li>
         <div class="amt">1¢</div>
-        <div><h2>A penny a mile</h2><p class="ph">(Insert Description)</p></div>
-        <a class="btn give" href="#">Give $34.40</a>
-      </li>
-      <li>
-        <div class="amt">5¢</div>
-        <div><h2>A nickel a mile</h2><p class="ph">(Insert Description)</p></div>
-        <a class="btn give" href="#">Give $172</a>
-      </li>
-      <li>
-        <div class="amt">10¢</div>
-        <div><h2>A dime a mile</h2><p class="ph">(Insert Description)</p></div>
-        <a class="btn give" href="#">Give $344</a>
+        <div><h2>A penny a mile</h2><p>A penny for every mile I ride.</p></div>
+        <div class="total">$34.40</div>
       </li>
       <li>
         <div class="amt">Any</div>
-        <div><h2>Any amount</h2><p class="ph">(Insert Description)</p></div>
-        <a class="btn give alt" href="#">Give any amount</a>
+        <div><h2>Any amount</h2><p>Every dollar counts, no matter the size.</p></div>
+        <div class="total">You choose</div>
       </li>
     </ul>
+    <div class="cta"><a class="btn give big" href="https://www.gofundme.com/f/rideforstudents" target="_blank" rel="noopener">Donate on GoFundMe</a></div>
     <p class="note" id="donateMsg" role="status" aria-live="polite"></p>
-    <p class="small ph">(Insert Description)</p>
+    <p class="small">Donations are processed by GoFundMe and go to Junior Achievement of the Bluegrass, a 501(c)(3) nonprofit, so your donation is tax deductible.</p>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <div>(Insert Description)</div>
+    <div>Ride For Students · 3,440 miles for Junior Achievement of the Bluegrass</div>
     <div class="links">
       <a href="mailto:rideforstudents1@gmail.com">Contact</a>
-      <a href="https://[YOUR INSTAGRAM]">Instagram</a>
+      <a href="https://www.instagram.com/rideforstudents/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.gofundme.com/f/rideforstudents" target="_blank" rel="noopener">GoFundMe</a>
     </div>
   </div>
 </footer>
@@ -117,19 +109,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:var(--s3)}
 <script src="config.js"></script>
 <script>
 (function(){
-  var goal=3440;
-  var list=(typeof DONORS!=='undefined')?DONORS:[];
-  var raised=list.reduce(function(s,d){return s+(+d.amount||0);},0);
-  var pct=Math.min(100,Math.round(raised/goal*100));
-  document.getElementById('raised').textContent=Math.round(raised).toLocaleString('en-US');
-  document.getElementById('fill').style.width=pct+'%';
-  document.getElementById('bar').setAttribute('aria-valuenow',pct);
   var url=(typeof DONATE_URL==='string')?DONATE_URL.trim():'';
-  document.querySelectorAll('a.give').forEach(function(a){
-    if(url&&url!=='#donate'){a.href=url;a.target='_blank';a.rel='noopener';}
-    else{a.addEventListener('click',function(e){e.preventDefault();
-      document.getElementById('donateMsg').textContent='Donations open soon. The Junior Achievement donation page will be linked here.';});}
-  });
+  if(url){document.querySelectorAll('a.give').forEach(function(a){a.href=url;});}
 })();
 </script>
 </body>
