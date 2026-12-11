@@ -46,6 +46,7 @@ header .btn:hover,header .btn:focus-visible{background:transparent;color:var(--w
 .hero{padding:var(--s5) 0 var(--s6)}
 .hero .wrap{display:grid;grid-template-columns:1fr 380px;gap:var(--s5);align-items:stretch}
 .hero h1{font-size:64px;margin-top:-.12em}
+.countdown{font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.06em;margin:var(--s2) 0 var(--s3)}
 .hero .lede{font-size:18px;max-width:680px;margin:var(--s2) 0 0}
 .hero .lede p:last-child{margin-bottom:0}
 .side{display:flex;flex-direction:column;gap:var(--s3);height:100%}
@@ -154,6 +155,10 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
   .sd{padding:var(--s3)}
 }
 </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script data-goatcounter="https://rideforstudents.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -168,6 +173,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
   <div class="wrap">
     <div class="hero-main">
       <h1 class="display">Biking Across America for Kentucky Students</h1>
+      <p class="countdown" id="countdown">&nbsp;</p>
       <div class="lede">
         <p>Hi, my name is Carter Overtoom, and I&#39;m a student majoring in Finance and Accounting at the University of Kentucky. This summer, I&#39;m biking across America to raise money for Junior Achievement of the Bluegrass. Junior Achievement (JA) is a nationwide nonprofit organization that provides students of all backgrounds with educational and workforce opportunities to foster economic mobility.</p>
         <p>In high school, I participated in my local JA&#39;s leadership program, where I, along with peers from schools across Lexington, met with local business and government leaders to discuss issues like the lack of housing in Lexington and brainstorm solutions. I came out of the program feeling actual ownership in my city and believing I could really make a difference. However, if not for the need-based scholarship I received, I wouldn&#39;t have had this impactful opportunity.</p>
@@ -288,6 +294,19 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 </footer>
 
 <script src="config.js"></script>
+<script>
+/* countdown to the ride: May 6, 2027 start, June 17, 2027 finish */
+(function(){
+  var el=document.getElementById('countdown'); if(!el) return;
+  var start=new Date(2027,4,6), end=new Date(2027,5,17), now=new Date();
+  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var day=86400000, txt;
+  if(today<start){var n=Math.round((start-today)/day); txt=n+(n===1?' day':' days')+' until the ride';}
+  else if(today<=end){var d=Math.round((today-start)/day)+1; txt='Day '+d+' of 43 · on the road';}
+  else{txt='Ride complete · thank you!';}
+  el.textContent=txt;
+})();
+</script>
 <script>
 /* amount raised: raised.json is updated automatically from GoFundMe by a GitHub Action */
 (function(){
