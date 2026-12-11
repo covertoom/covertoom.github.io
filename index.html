@@ -46,7 +46,8 @@ header .btn:hover,header .btn:focus-visible{background:transparent;color:var(--w
 .hero{padding:var(--s5) 0 var(--s6)}
 .hero .wrap{display:grid;grid-template-columns:1fr 380px;gap:var(--s5);align-items:stretch}
 .hero h1{font-size:64px;margin-top:-.12em}
-.countdown{font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.06em;margin:var(--s2) 0 var(--s3)}
+.topbar{background:var(--sand);color:var(--ink);text-align:center;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px}
+@media (max-width:640px){.topbar{font-size:12px;letter-spacing:.05em}.topbar .route{display:none}}
 .hero .lede{font-size:18px;max-width:680px;margin:var(--s2) 0 0}
 .hero .lede p:last-child{margin-bottom:0}
 .side{display:flex;flex-direction:column;gap:var(--s3);height:100%}
@@ -162,6 +163,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 </head>
 <body>
 
+<div class="topbar" id="countdown">&nbsp;</div>
 <header>
   <div class="wrap">
     <div class="logo">Ride For Students</div>
@@ -173,7 +175,6 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
   <div class="wrap">
     <div class="hero-main">
       <h1 class="display">Biking Across America for Kentucky Students</h1>
-      <p class="countdown" id="countdown">&nbsp;</p>
       <div class="lede">
         <p>Hi, my name is Carter Overtoom, and I&#39;m a student majoring in Finance and Accounting at the University of Kentucky. This summer, I&#39;m biking across America to raise money for Junior Achievement of the Bluegrass. Junior Achievement (JA) is a nationwide nonprofit organization that provides students of all backgrounds with educational and workforce opportunities to foster economic mobility.</p>
         <p>In high school, I participated in my local JA&#39;s leadership program, where I, along with peers from schools across Lexington, met with local business and government leaders to discuss issues like the lack of housing in Lexington and brainstorm solutions. I came out of the program feeling actual ownership in my city and believing I could really make a difference. However, if not for the need-based scholarship I received, I wouldn&#39;t have had this impactful opportunity.</p>
@@ -301,10 +302,11 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
   var start=new Date(2027,4,6), end=new Date(2027,5,17), now=new Date();
   var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   var day=86400000, txt;
-  if(today<start){var n=Math.round((start-today)/day); txt=n+(n===1?' day':' days')+' until the ride';}
-  else if(today<=end){var d=Math.round((today-start)/day)+1; txt='Day '+d+' of 43 · on the road';}
+  if(today<start){var n=Math.round((start-today)/day); txt='T-minus '+n+(n===1?' day':' days');}
+  else if(today<=end){var d=Math.round((today-start)/day)+1; txt='Day '+d+' of 43';}
   else{txt='Ride complete · thank you!';}
   el.textContent=txt;
+  if(today<=end){var r=document.createElement('span');r.className='route';r.textContent=' · San Francisco to Virginia Beach';el.appendChild(r);}
 })();
 </script>
 <script>
