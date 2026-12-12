@@ -38,11 +38,14 @@ p{margin:0 0 var(--s2)}
 /* top bar */
 header{background:var(--ink);color:var(--paper)}
 header .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s2);align-items:center;padding-top:var(--s2);padding-bottom:var(--s2)}
-header .btn{justify-self:end}
+.hbtns{justify-self:end;display:flex;gap:12px}
+header .btn.hshare{background:transparent;color:var(--white);border-color:var(--white);gap:6px}
+header .hshare i{font-style:normal}
+header .btn.hshare:hover,header .btn.hshare:focus-visible{background:var(--white);color:var(--ink)}
 .hraise{display:flex;align-items:center;gap:12px;color:var(--white);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
 .htrack{display:block;width:160px;height:8px;background:rgba(255,255,255,.25)}
 .hfill{display:block;height:100%;width:0;background:var(--white)}
-@media (max-width:640px){header .wrap{grid-template-columns:1fr auto;row-gap:10px}.hraise{grid-column:1/-1;grid-row:2;font-size:13px;gap:10px}.htrack{flex:1;width:auto}}
+@media (max-width:640px){.logo{font-size:18px;white-space:nowrap}.hbtns{gap:8px}header .btn{padding-left:12px;padding-right:12px;font-size:14px}header .hshare span{display:none}header .hshare i{font-size:18px}header .wrap{grid-template-columns:1fr auto;row-gap:10px}.hraise{grid-column:1/-1;grid-row:2;font-size:13px;gap:10px}.htrack{flex:1;width:auto}}
 .logo{font-weight:700;font-size:22px;letter-spacing:.01em}
 header .btn{min-height:44px;font-size:16px;background:var(--white);color:var(--ink);border-color:var(--white)}
 header .btn:hover,header .btn:focus-visible{background:transparent;color:var(--white)}
@@ -173,7 +176,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
   <div class="wrap">
     <div class="logo">Ride For Students</div>
     <a class="hraise" href="donate.html" aria-label="Amount raised so far"><span>$<span id="hRaised">0</span> raised</span><span class="htrack"><span class="hfill" id="hFill"></span></span><span>of $3,440</span></a>
-    <a class="btn" href="donate.html">Donate</a>
+    <div class="hbtns"><button class="btn hshare" type="button" id="share" aria-label="Share"><i aria-hidden="true">&#x2197;</i><span>Share</span></button><a class="btn" href="donate.html">Donate</a></div>
   </div>
 </header>
 
@@ -189,23 +192,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
       </div>
     </div>
     <div class="side">
-      <figure class="pfig"><div class="photo" style="padding:0"><img src="bike.jpg" alt="Carter with his Surly touring bike" style="object-position:center 35%"></div><figcaption>Me and my Surly Disc Trucker</figcaption></figure>
-      <aside class="gcard" id="donate" aria-label="Donations">
-        <h2 class="ghead" id="give">Ways To Give</h2>
-        <p class="gdesc">100% of donations go to Junior Achievement of the Bluegrass.</p>
-        <div class="gtop">
-          <div class="ring" role="progressbar" aria-label="Percent of goal raised" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
-            <svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#EEF0F4" stroke-width="8"/><circle id="ringfill" cx="36" cy="36" r="30" fill="none" stroke="#14213D" stroke-width="8" stroke-dasharray="188.5" stroke-dashoffset="188.5"/></svg>
-            <span id="pct">0%</span>
-          </div>
-          <div>
-            <div class="graised">$<span id="raised">0</span> <span class="gsmall">raised</span></div>
-            <div class="gof">of $3,440 goal · <span id="count">0</span> donations</div>
-          </div>
-        </div>
-        <a class="btn" href="donate.html" id="donateBtn">Donate now</a>
-        <button class="btn alt" type="button" id="share">Share</button>
-      </aside>
+      <figure class="pfig"><div class="photo" style="padding:0"><img src="bike.jpg" alt="Carter with his Surly touring bike" style="object-position:center 40%"></div><figcaption>Me and my Surly Disc Trucker</figcaption></figure>
     </div>
   </div>
 </section>
@@ -321,12 +308,8 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
   var goal=3440;
   function show(raised,count){
     var pct=Math.min(100,Math.round(raised/goal*100));
-    document.getElementById('raised').textContent=Math.round(raised).toLocaleString('en-US');
-    document.getElementById('count').textContent=(count||0).toLocaleString('en-US');
-    document.getElementById('pct').textContent=pct+'%';
-    document.getElementById('ringfill').setAttribute('stroke-dashoffset',(188.5*(1-pct/100)).toFixed(1));
-    document.getElementById('bar').setAttribute('aria-valuenow',pct);
-    var hr=document.getElementById('hRaised'); if(hr){hr.textContent=Math.round(raised).toLocaleString('en-US'); document.getElementById('hFill').style.width=pct+'%';}
+    var hr=document.getElementById('hRaised'); if(hr){hr.textContent=Math.round(raised).toLocaleString('en-US');}
+    var hf=document.getElementById('hFill'); if(hf){hf.style.width=pct+'%';}
   }
   fetch('raised.json?t='+Date.now()).then(function(r){return r.json();})
     .then(function(d){show(+d.raised||0,+d.donations||0);})
