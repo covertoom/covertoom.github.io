@@ -57,14 +57,16 @@ header .btn:hover,header .btn:focus-visible{background:transparent;color:var(--w
 .hero{padding:var(--s5) 0 var(--s4)}
 .hero .wrap{display:block}
 .hero-main::after{content:"";display:block;clear:both}
-.hfig{float:right;width:380px;margin:0 0 var(--s3) var(--s5)}
-.hfig img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 45%;border:3px solid var(--ink)}
-.hfig figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
+.hfig{float:right;width:min(420px,40%);margin:0 0 0 var(--s5);position:relative;border:3px solid var(--ink)}
+.hfig img{display:block;width:100%;height:520px;object-fit:cover;object-position:center 40%}
+.hfig figcaption{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:var(--white);font-size:13px;font-weight:700;text-align:center;padding:6px 8px}
 .hero h1{font-size:64px;margin-top:-.12em}
 .topbar{background:var(--sand);color:var(--ink);text-align:center;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px}
 @media (max-width:640px){.topbar{font-size:12px;letter-spacing:.05em}.topbar .route{display:none}}
 .hero .lede{font-size:18px;margin:var(--s2) 0 0}
 .hero .lede p:last-child{margin-bottom:0}
+.hero .lede p:nth-child(3){clear:right}
+@media (max-width:1100px){.hero-main{display:flex;flex-direction:column}.hero-main h1{order:-1}.hfig{float:none;width:100%;max-width:560px;margin:var(--s3) auto}.hfig img{height:auto!important;aspect-ratio:4/5}}
 .side{display:flex;flex-direction:column;gap:var(--s3);height:100%}
 .side .photo{flex:1 1 auto;min-height:260px;aspect-ratio:auto}
 .pfig{margin:0;flex:1 1 0;display:flex;flex-direction:column;gap:8px;min-height:0}
@@ -159,8 +161,6 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 #qrImg img,#qrImg canvas{width:220px;height:220px}
 
 @media (max-width:860px){
-  .hero-main{display:flex;flex-direction:column}.hero-main h1{order:-1}
-  .hfig{float:none;width:100%;margin:var(--s3) 0}
   .rgrid{grid-template-columns:1fr}
   .side .photo{aspect-ratio:4/5;flex:none}
   .pfig{flex:none}
@@ -191,7 +191,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 <section class="hero">
   <div class="wrap">
     <div class="hero-main">
-      <figure class="hfig"><img src="bike.jpg" alt="Carter with his Surly touring bike"><figcaption>Me and my Surly Disc Trucker</figcaption></figure>
+      <figure class="hfig" id="hfig"><img src="bike.jpg" alt="Carter with his Surly touring bike"><figcaption>Me and my Surly Disc Trucker</figcaption></figure>
       <h1 class="display">Biking Across America for Kentucky Students</h1>
       <div class="lede">
         <p>Hi, my name is Carter Overtoom, and I&#39;m a student majoring in Finance and Accounting at the University of Kentucky. This summer, I&#39;m biking across America to raise money for Junior Achievement of the Bluegrass. Junior Achievement (JA) is a nationwide nonprofit organization that provides students of all backgrounds with educational and workforce opportunities to foster economic mobility.</p>
@@ -299,6 +299,25 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 </footer>
 
 <script src="config.js"></script>
+<script>
+/* make the photo end exactly where the 2nd paragraph ends, so the text lines up */
+(function(){
+  var fig=document.getElementById('hfig'); if(!fig) return;
+  var img=fig.querySelector('img'), ps=document.querySelectorAll('.hero .lede p');
+  function fit(){
+    if(window.innerWidth<=1100||ps.length<2){img.style.height='';return;}
+    var top=fig.getBoundingClientRect().top, end=ps[1].getBoundingClientRect().bottom;
+    var gap=parseFloat(getComputedStyle(ps[2]||ps[1]).marginTop)||16;
+    var h=end-top-6;             /* 6 = top+bottom border */
+    var w=img.getBoundingClientRect().width;
+    h=Math.max(w*1.0,Math.min(h,w*1.8));
+    img.style.height=Math.round(h)+'px';
+  }
+  window.addEventListener('load',fit); window.addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
+})();
+</script>
 <script>
 /* countdown to the ride: May 6, 2027 start, June 17, 2027 finish */
 (function(){
