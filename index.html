@@ -25,7 +25,10 @@ button{font-family:inherit}
 .display{font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
 .label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 h2.display{font-size:48px;margin-bottom:var(--s4)}
-section{padding:var(--s6) 0}
+section{padding:var(--s5) 0}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:stretch}
+.rtext p:first-child{margin-top:0}.rtext p:last-child{margin-bottom:0}
+.rgrid .mapembed{height:100%}
 p{margin:0 0 var(--s2)}
 .ph{color:var(--muted)}
 
@@ -51,12 +54,16 @@ header .btn{min-height:44px;font-size:16px;background:var(--white);color:var(--i
 header .btn:hover,header .btn:focus-visible{background:transparent;color:var(--white)}
 
 /* hero: story on the left, donation card on the right */
-.hero{padding:var(--s5) 0 var(--s6)}
-.hero .wrap{display:grid;grid-template-columns:1fr 380px;gap:var(--s5);align-items:stretch}
+.hero{padding:var(--s5) 0 var(--s4)}
+.hero .wrap{display:block}
+.hero-main::after{content:"";display:block;clear:both}
+.hfig{float:right;width:380px;margin:0 0 var(--s3) var(--s5)}
+.hfig img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 45%;border:3px solid var(--ink)}
+.hfig figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
 .hero h1{font-size:64px;margin-top:-.12em}
 .topbar{background:var(--sand);color:var(--ink);text-align:center;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px}
 @media (max-width:640px){.topbar{font-size:12px;letter-spacing:.05em}.topbar .route{display:none}}
-.hero .lede{font-size:18px;max-width:680px;margin:var(--s2) 0 0}
+.hero .lede{font-size:18px;margin:var(--s2) 0 0}
 .hero .lede p:last-child{margin-bottom:0}
 .side{display:flex;flex-direction:column;gap:var(--s3);height:100%}
 .side .photo{flex:1 1 auto;min-height:260px;aspect-ratio:auto}
@@ -123,8 +130,7 @@ header .btn:hover,header .btn:focus-visible{background:transparent;color:var(--w
 @media (max-width:860px){.tiers{grid-template-columns:1fr}}
 
 /* q&a */
-details{border-bottom:1px solid var(--ink);padding:var(--s2) 0}
-details:first-of-type{border-top:1px solid var(--ink)}
+details{background:var(--sand);padding:var(--s1) var(--s3);margin-bottom:var(--s1)}
 summary{cursor:pointer;font-weight:700;font-size:20px;min-height:44px;display:flex;align-items:center}
 details p{color:var(--muted);margin:var(--s1) 0 0}
 
@@ -153,7 +159,9 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 #qrImg img,#qrImg canvas{width:220px;height:220px}
 
 @media (max-width:860px){
-  .hero .wrap{grid-template-columns:1fr}
+  .hero-main{display:flex;flex-direction:column}.hero-main h1{order:-1}
+  .hfig{float:none;width:100%;margin:var(--s3) 0}
+  .rgrid{grid-template-columns:1fr}
   .side .photo{aspect-ratio:4/5;flex:none}
   .pfig{flex:none}
   .pfig .photo{flex:none;aspect-ratio:4/3;min-height:0}
@@ -183,6 +191,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 <section class="hero">
   <div class="wrap">
     <div class="hero-main">
+      <figure class="hfig"><img src="bike.jpg" alt="Carter with his Surly touring bike"><figcaption>Me and my Surly Disc Trucker</figcaption></figure>
       <h1 class="display">Biking Across America for Kentucky Students</h1>
       <div class="lede">
         <p>Hi, my name is Carter Overtoom, and I&#39;m a student majoring in Finance and Accounting at the University of Kentucky. This summer, I&#39;m biking across America to raise money for Junior Achievement of the Bluegrass. Junior Achievement (JA) is a nationwide nonprofit organization that provides students of all backgrounds with educational and workforce opportunities to foster economic mobility.</p>
@@ -190,9 +199,6 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
         <p>My experience came from just one program at one JA, but experiences like mine happen in communities all over the country. JA has other programs too, like JA Biztown, where elementary students operate a simulated town, and the JA Stock Market Challenge, something I also participated in, which teaches investing.</p>
         <p>On my ride, I&#39;ll travel 3,440 miles from San Francisco, CA to Virginia Beach, VA to raise $3,440 for JA of the Bluegrass, one dollar for every mile, so more students can have the same experience I did. Please consider donating and following along through this website.</p>
       </div>
-    </div>
-    <div class="side">
-      <figure class="pfig"><div class="photo" style="padding:0"><img src="bike.jpg" alt="Carter with his Surly touring bike" style="object-position:center 40%"></div><figcaption>Me and my Surly Disc Trucker</figcaption></figure>
     </div>
   </div>
 </section>
@@ -229,10 +235,14 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 <section id="route" style="background:var(--white)">
   <div class="wrap">
     <h2 class="display">My Route</h2>
-    <p>Along with my bike and gear checked onto the plane, I will take a one-way flight to San Francisco, CA on May 5th. I&#39;ll travel to a local bike shop to get everything assembled and rest for the night at a local motel. In the morning, on May 6th, starting from Ocean Beach, San Francisco, CA, the most Western point, I&#39;ll start my solo 43-day, 3,440-mile biking trek across America. I will travel through 11 states: California, Nevada, Utah, Colorado, Kansas, Missouri, Illinois, Indiana, Kentucky, West Virginia, Virginia. I will finish at the Atlantic in Virginia Beach, VA on June 17th. I will average 86 miles a day, and I have 3 rest days planned, including when I will pass through Lexington for a media day.</p>
-    <p>I&#39;ll take advantage of public lands and free spots to camp, instead of motels. If there isn&#39;t a safe place to camp, I have the app Warmshowers where homeowners host bikers, providing a warm bed and oftentimes food. I recently got a Planet Fitness membership, so I planned my routes strategically so I could take a warm shower every few days. I also have the app Ride with GPS, so I&#39;ll be able to access my routes without cell service.</p>
-    <p>For safety, my family will have my live location at all times, and I can call for help with no cell service. I will have bright front and rear lights on my bike and a helmet mirror to watch for cars behind me. Of course, I&#39;ll also wear a helmet. Lastly, I will carry a repair kit and enough water.</p>
-    <div class="mapembed"><iframe src="https://ridewithgps.com/embeds?type=route&amp;id=58008951&amp;sampleGraph=true" title="Full route map on Ride with GPS" loading="lazy" style="width:1px;min-width:100%;height:700px;border:none;display:block" scrolling="no"></iframe></div>
+    <div class="rgrid">
+      <div class="rtext">
+        <p>Along with my bike and gear checked onto the plane, I will take a one-way flight to San Francisco, CA on May 5th. I&#39;ll travel to a local bike shop to get everything assembled and rest for the night at a local motel. In the morning, on May 6th, starting from Ocean Beach, San Francisco, CA, the most Western point, I&#39;ll start my solo 43-day, 3,440-mile biking trek across America. I will travel through 11 states: California, Nevada, Utah, Colorado, Kansas, Missouri, Illinois, Indiana, Kentucky, West Virginia, Virginia. I will finish at the Atlantic in Virginia Beach, VA on June 17th. I will average 86 miles a day, and I have 3 rest days planned, including when I will pass through Lexington for a media day.</p>
+        <p>I&#39;ll take advantage of public lands and free spots to camp, instead of motels. If there isn&#39;t a safe place to camp, I have the app Warmshowers where homeowners host bikers, providing a warm bed and oftentimes food. I recently got a Planet Fitness membership, so I planned my routes strategically so I could take a warm shower every few days. I also have the app Ride with GPS, so I&#39;ll be able to access my routes without cell service.</p>
+        <p>For safety, my family will have my live location at all times, and I can call for help with no cell service. I will have bright front and rear lights on my bike and a helmet mirror to watch for cars behind me. Of course, I&#39;ll also wear a helmet. Lastly, I will carry a repair kit and enough water.</p>
+      </div>
+      <div class="mapembed"><iframe src="https://ridewithgps.com/embeds?type=route&amp;id=58008951&amp;sampleGraph=true" title="Full route map on Ride with GPS" loading="lazy" style="width:1px;min-width:100%;height:100%;min-height:520px;border:none;display:block" scrolling="no"></iframe></div>
+    </div>
   </div>
 </section>
 
