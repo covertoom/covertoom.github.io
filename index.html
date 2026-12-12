@@ -37,7 +37,12 @@ p{margin:0 0 var(--s2)}
 
 /* top bar */
 header{background:var(--ink);color:var(--paper)}
-header .wrap{display:flex;gap:var(--s2);align-items:center;justify-content:space-between;padding-top:var(--s2);padding-bottom:var(--s2)}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s2);align-items:center;padding-top:var(--s2);padding-bottom:var(--s2)}
+header .btn{justify-self:end}
+.hraise{display:flex;align-items:center;gap:12px;color:var(--white);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.htrack{display:block;width:160px;height:8px;background:rgba(255,255,255,.25)}
+.hfill{display:block;height:100%;width:0;background:var(--white)}
+@media (max-width:640px){header .wrap{grid-template-columns:1fr auto;row-gap:10px}.hraise{grid-column:1/-1;grid-row:2;font-size:13px;gap:10px}.htrack{flex:1;width:auto}}
 .logo{font-weight:700;font-size:22px;letter-spacing:.01em}
 header .btn{min-height:44px;font-size:16px;background:var(--white);color:var(--ink);border-color:var(--white)}
 header .btn:hover,header .btn:focus-visible{background:transparent;color:var(--white)}
@@ -167,6 +172,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 <header>
   <div class="wrap">
     <div class="logo">Ride For Students</div>
+    <a class="hraise" href="donate.html" aria-label="Amount raised so far"><span>$<span id="hRaised">0</span> raised</span><span class="htrack"><span class="hfill" id="hFill"></span></span><span>of $3,440</span></a>
     <a class="btn" href="donate.html">Donate</a>
   </div>
 </header>
@@ -320,6 +326,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
     document.getElementById('pct').textContent=pct+'%';
     document.getElementById('ringfill').setAttribute('stroke-dashoffset',(188.5*(1-pct/100)).toFixed(1));
     document.getElementById('bar').setAttribute('aria-valuenow',pct);
+    var hr=document.getElementById('hRaised'); if(hr){hr.textContent=Math.round(raised).toLocaleString('en-US'); document.getElementById('hFill').style.width=pct+'%';}
   }
   fetch('raised.json?t='+Date.now()).then(function(r){return r.json();})
     .then(function(d){show(+d.raised||0,+d.donations||0);})
