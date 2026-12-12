@@ -48,7 +48,7 @@ header .btn.hshare:hover,header .btn.hshare:focus-visible{background:var(--white
 .hraise{display:flex;align-items:center;gap:12px;color:var(--white);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
 .htrack{display:block;width:160px;height:8px;background:rgba(255,255,255,.25)}
 .hfill{display:block;height:100%;width:0;background:var(--white)}
-@media (max-width:640px){.logo{font-size:18px;white-space:nowrap}.hbtns{gap:8px}header .btn{padding-left:12px;padding-right:12px;font-size:14px}header .hshare span{display:none}header .hshare i{font-size:18px}header .wrap{grid-template-columns:1fr auto;row-gap:10px}.hraise{grid-column:1/-1;grid-row:2;font-size:13px;gap:10px}.htrack{flex:1;width:auto}}
+@media (max-width:640px){.logo{font-size:17px;white-space:nowrap}header .wrap{padding-left:16px;padding-right:16px}.hbtns{gap:6px}header .hbtns .btn{padding-left:10px;padding-right:10px;font-size:14px;min-height:40px}header .wrap{grid-template-columns:1fr auto;row-gap:10px}.hraise{grid-column:1/-1;grid-row:2;font-size:13px;gap:10px}.htrack{flex:1;width:auto}}
 .logo{font-weight:700;font-size:22px;letter-spacing:.01em}
 header .btn{min-height:44px;font-size:16px;background:var(--white);color:var(--ink);border-color:var(--white)}
 header .btn:hover,header .btn:focus-visible{background:transparent;color:var(--white)}
@@ -171,6 +171,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
   .sd-grid{grid-template-columns:repeat(2,1fr)}
   .sd{padding:var(--s3)}
 }
+@media (max-width:380px){.logo{font-size:15px}header .hbtns .btn{padding-left:8px;padding-right:8px;font-size:13px}}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -184,7 +185,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
   <div class="wrap">
     <div class="logo">Ride For Students</div>
     <a class="hraise" href="https://www.gofundme.com/f/rideforstudents" target="_blank" rel="noopener" aria-label="Amount raised so far"><span>$<span id="hRaised">0</span> raised</span><span class="htrack"><span class="hfill" id="hFill"></span></span><span>of $3,440</span></a>
-    <div class="hbtns"><button class="btn hshare" type="button" id="share" aria-label="Share"><i aria-hidden="true">&#x2197;</i><span>Share</span></button><a class="btn" href="https://www.gofundme.com/f/rideforstudents" target="_blank" rel="noopener">Donate</a></div>
+    <div class="hbtns"><button class="btn hshare" type="button" id="share" aria-label="Share">Share</button><a class="btn" href="https://www.gofundme.com/f/rideforstudents" target="_blank" rel="noopener">Donate</a></div>
   </div>
 </header>
 
