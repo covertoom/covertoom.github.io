@@ -140,6 +140,8 @@ footer{background:var(--ink);color:var(--white);padding:var(--s5) 0;font-size:16
 footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:space-between;align-items:center}
 footer a{color:var(--white)}
 footer .links{display:flex;flex-wrap:wrap;gap:var(--s3)}
+footer .disclaimer{flex-basis:100%;margin:0;font-size:13px;opacity:1;color:#C9CEDA}
+.fine{font-size:14px;color:var(--muted);margin:var(--s1) 0 0}
 
 /* share window */
 dialog#shareDlg{border:3px solid var(--ink);padding:0;max-width:640px;width:calc(100% - 32px);background:var(--white);color:var(--ink)}
@@ -206,30 +208,32 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
 
 <section aria-labelledby="sponsors-h">
   <div class="wrap">
-    <h2 class="display" id="sponsors-h">Sponsors</h2>
+    <h2 class="display" id="sponsors-h">Business Sponsors</h2>
     <div class="logos" id="logos" hidden></div>
     <p>If you&#39;re a business owner or a representative for a business and would like to support Junior Achievement of the Bluegrass by sponsoring my trip across America, please look at the tiers below.</p>
+    <p><strong>Giving as an individual?</strong> <a href="https://www.gofundme.com/f/rideforstudents" target="_blank" rel="noopener">Donate any amount on GoFundMe</a>.</p>
     <div class="tiers">
       <div class="tier">
         <h3>Sleeve Sponsor</h3>
         <div class="price">$250</div>
         <ul><li>Small logo on the jersey sleeve or back</li><li>Logo on this website</li></ul>
-        <a class="btn alt sbtn" data-tier="Sleeve Sponsor" href="#">Become a Sponsor</a>
+        <a class="btn alt sbtn" data-tier="Sleeve Sponsor" href="#">Sponsor as a Business</a>
       </div>
       <div class="tier">
         <h3>Jersey Sponsor</h3>
         <div class="price">$500</div>
         <ul><li>Large logo on the jersey front or back</li><li>Logo on this website</li><li>Thank-you post from the road</li></ul>
-        <a class="btn alt sbtn" data-tier="Jersey Sponsor" href="#">Become a Sponsor</a>
+        <a class="btn alt sbtn" data-tier="Jersey Sponsor" href="#">Sponsor as a Business</a>
       </div>
       <div class="tier top">
         <h3>Presenting Sponsor</h3>
         <div class="price">$1,000</div>
         <ul><li>Top-chest logo on the jersey</li><li>&ldquo;Ride For Students, presented by&rdquo; your name on this website</li><li>Shoutout in every update</li><li><strong>Only 1 available</strong></li></ul>
-        <a class="btn sbtn" data-tier="Presenting Sponsor" href="#">Become a Sponsor</a>
+        <a class="btn sbtn" data-tier="Presenting Sponsor" href="#">Sponsor as a Business</a>
       </div>
     </div>
     <p class="deadline">Sponsor by March 15 to be on the jersey.</p>
+    <p class="fine">Sponsorship benefits (jersey logos, website listing and shoutouts) are provided by Carter Overtoom, not by Junior Achievement of the Bluegrass. Because sponsors receive advertising in return, sponsorships may not be fully tax deductible.</p>
   </div>
 </section>
 
@@ -254,9 +258,9 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
     <h2 class="display" id="faq-h">Q&amp;A</h2>
     <details><summary>Am I crazy?</summary><p>Probably. But I&#39;m also prepared.</p></details>
     <details><summary>How much should I give?</summary><p>A penny a mile is $35, but every dollar counts.</p></details>
-    <details><summary>Where do my donations go?</summary><p>100% of your donations go to Junior Achievement of the Bluegrass.</p></details>
-    <details><summary>Is my donation tax-deductible?</summary><p>Yes, JA of the Bluegrass is a 501(c)(3) nonprofit, so your donation is tax deductible.</p></details>
-    <details><summary>Who pays for the trip?</summary><p>I&#39;m paying for the trip completely out of my pocket, so that 100% of the donations can go directly to JA of the Bluegrass.</p></details>
+    <details><summary>Where do my donations go?</summary><p>Every donation goes directly to Junior Achievement of the Bluegrass through GoFundMe, minus GoFundMe&#39;s small processing fee.</p></details>
+    <details><summary>Is my donation tax-deductible?</summary><p>JA of the Bluegrass is a 501(c)(3) nonprofit, so your donation may be tax deductible. Check with your tax advisor.</p></details>
+    <details><summary>Who pays for the trip?</summary><p>I&#39;m paying for the trip completely out of my pocket, so that every donation can go directly to JA of the Bluegrass.</p></details>
     <details><summary>How can I follow along?</summary><p>Follow me on Instagram <a href="https://www.instagram.com/rideforstudents/" target="_blank" rel="noopener">@rideforstudents</a>, where I&#39;ll post frequent updates.</p></details>
   </div>
 </section>
@@ -296,6 +300,7 @@ dialog#shareDlg::backdrop{background:rgba(20,33,61,.6)}
       <a href="https://www.instagram.com/rideforstudents/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.gofundme.com/f/rideforstudents" target="_blank" rel="noopener">GoFundMe</a>
     </div>
+    <p class="disclaimer">Ride For Students is an independent fundraiser organized by Carter Overtoom. It is not organized or operated by Junior Achievement of the Bluegrass. Donations benefit Junior Achievement of the Bluegrass through GoFundMe.</p>
   </div>
 </footer>
 
